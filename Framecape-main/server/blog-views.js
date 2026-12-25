@@ -19,11 +19,10 @@ const footerHtml = `
 <footer class=\"footer-curtain\">
         <div class=\"footer-talk\">
             <h2>Let&rsquo;s talk<span class=\"logo-dot\">.</span></h2>
-            <p>Tell us about your project &mdash; or just say hello. We reply within 24 hours.</p>
+            <p>Tell us about your project &mdash; or just say hello.</p>
         </div>
         <div class=\"footer-big\">
             <a href=\"mailto:careers@framecape.com\">careers@framecape.com</a>
-            <a href=\"tel:+919790555548\">+91 97905 55548</a>
         </div>
         <div class=\"footer-inner\">
             <div>
@@ -47,12 +46,10 @@ const footerHtml = `
                 <a href=\"/blog\">Blog</a>
                 <a href=\"/careers.html\">Careers</a>
                 <a href=\"/internships.html\">Internships</a>
-                <a href=\"https://calendly.com/framecapewebdevelopment/30min\" target=\"_blank\" rel=\"noopener\">Book a free call</a>
             </nav>
             <div class=\"footer-contact\">
                 <p class=\"footer-col-title\">Contact</p>
-                <a href=\"https://wa.me/919790555548\" target=\"_blank\" rel=\"noopener\">WhatsApp: +91 97905 55548</a>
-                <a href=\"tel:+919790555548\">+91 97905 55548</a>
+                <a href=\"https://wa.me/919790555548\" target=\"_blank\" rel=\"noopener\">WhatsApp</a>
                 <a href=\"mailto:careers@framecape.com\">careers@framecape.com</a>
                 <a href=\"https://www.linkedin.com/company/framecape\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>
             </div>
