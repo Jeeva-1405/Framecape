@@ -9,7 +9,7 @@ const navHtml = `
         <a href="/careers" class="nav3-key">CAREERS</a>
         <a href="/internships" class="nav3-key">INTERNSHIPS</a>
         <a href="/blog" class="nav3-key">BLOG</a>
-        <a href="/#contact" class="nav3-key cta">CONTACT ↵</a>
+        <a href="https://calendly.com/framecapewebdevelopment/30min" class="nav3-key cta">BOOK A FREE CALL ↵</a>
       </div>
     </div>
   </nav>
@@ -18,12 +18,12 @@ const navHtml = `
 const styles = `
 <style>
   :root{
-    --paper:#F8F6F1;
-    --ink:#17140F;
+    --paper:#FAF9F6;
+    --ink:#101828;
     --steel:#6B6660;
     --fog:#A39E96;
     --line:rgba(23,20,15,0.12);
-    --red:#E8362A;
+    --red:#14532D;
     --white:#FFFFFF;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
@@ -38,11 +38,11 @@ const styles = `
     padding:24px 8vw;
     border-bottom:1px solid var(--line);
   }
-  .nav-logo{ font-family:'Playfair Display', serif; font-weight:700; font-size:19px; text-decoration:none; color:var(--ink); }
+  .nav-logo{ font-family:'Fraunces', serif; font-weight:700; font-size:19px; text-decoration:none; color:var(--ink); }
   .nav-logo span{ color:var(--red); }
   .nav-keys{ display:flex; gap:10px; }
   .nav-key{
-    font-family:'JetBrains Mono', monospace;
+    font-family:'IBM Plex Mono', monospace;
     font-size:11px; text-transform:uppercase; letter-spacing:0.02em;
     color:var(--ink); text-decoration:none;
     background:var(--white); border:1.5px solid var(--ink); border-radius:20px;
@@ -53,12 +53,12 @@ const styles = `
 
   .wrap{ padding:150px 8vw 110px; }
   .eyebrow{
-    font-family:'JetBrains Mono', monospace;
+    font-family:'IBM Plex Mono', monospace;
     font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
     color:var(--red); margin-bottom:16px;
   }
   .head h1{
-    font-family:'Playfair Display', serif;
+    font-family:'Fraunces', serif;
     font-weight:700;
     font-size:clamp(36px, 5.6vw, 60px);
     line-height:1.05;
@@ -73,7 +73,7 @@ const styles = `
     max-width:52ch;
   }
 
-  .post-meta{ display:flex; justify-content:space-between; align-items:center; font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--fog); margin-top: auto; }
+  .post-meta{ display:flex; justify-content:space-between; align-items:center; font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--fog); margin-top: auto; }
   .read-btn { font-family:'Inter', sans-serif; font-size:12.5px; font-weight:500; color:var(--ink); border: 1.5px solid var(--ink); padding:6px 14px; border-radius:20px; transition:all 0.2s ease; }
   .card:hover .read-btn { background:var(--ink); color:var(--white); }
 
@@ -109,7 +109,7 @@ const styles = `
   }
   .card-body{ padding:22px 22px 24px; flex:1; display:flex; flex-direction:column; }
   .card-body h3{
-    font-family:'Playfair Display', serif;
+    font-family:'Fraunces', serif;
     font-weight:700;
     font-size:18px;
     line-height:1.3;
@@ -125,7 +125,7 @@ const styles = `
     flex-wrap:wrap; gap:20px;
   }
   .strip h2{
-    font-family:'Playfair Display', serif;
+    font-family:'Fraunces', serif;
     font-weight:700;
     font-size:clamp(22px, 2.8vw, 28px);
   }
@@ -138,19 +138,19 @@ const styles = `
   }
 
   .article-wrap { max-width: 720px; margin: 0 auto; padding-top: 60px; }
-  .article-title { font-family: \'Playfair Display\', serif; font-size: clamp(32px, 5vw, 48px); font-weight: 700; line-height: 1.15; margin-bottom: 20px; }
-  .article-meta { font-family: \'JetBrains Mono\', monospace; font-size: 13px; color: var(--fog); margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .article-title { font-family: \'Fraunces\', serif; font-size: clamp(32px, 5vw, 48px); font-weight: 700; line-height: 1.15; margin-bottom: 20px; }
+  .article-meta { font-family: \'IBM Plex Mono\', monospace; font-size: 13px; color: var(--fog); margin-bottom: 40px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
   .article-content { font-size: 17px; line-height: 1.7; color: var(--ink); }
   .article-content p { margin-bottom: 20px; }
-  .article-content h2 { font-family: \'Playfair Display\', serif; font-size: 28px; margin: 40px 0 20px; }
-  .article-content h3 { font-family: \'Playfair Display\', serif; font-size: 22px; margin: 30px 0 15px; }
+  .article-content h2 { font-family: \'Fraunces\', serif; font-size: 28px; margin: 40px 0 20px; }
+  .article-content h3 { font-family: \'Fraunces\', serif; font-size: 22px; margin: 30px 0 15px; }
   .article-content ul, .article-content ol { margin-bottom: 20px; padding-left: 20px; }
   .article-content li { margin-bottom: 10px; }
   .article-content blockquote { border-left: 3px solid var(--red); padding-left: 20px; margin: 30px 0; font-style: italic; color: var(--steel); }
   .article-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 30px 0; }
   
   .more-section { max-width: 720px; margin: 60px auto 0; padding-top: 40px; border-top: 1px solid var(--line); }
-  .more-section h3 { font-family: \'Playfair Display\', serif; font-size: 24px; margin-bottom: 24px; }
+  .more-section h3 { font-family: \'Fraunces\', serif; font-size: 24px; margin-bottom: 24px; }
 
   @media (max-width:980px){ .grid{ grid-template-columns:1fr 1fr; } }
   @media (max-width:640px){ .grid{ grid-template-columns:1fr; } .nav-keys{ display:none; } }
@@ -198,13 +198,13 @@ function renderBlogList(featured, posts) {
 <meta property="og:url" content="https://framecape.com/blog">
 <meta property="og:title" content="Web Development Blog | Framecape — Salem, Tamil Nadu">
 <meta property="og:description" content="Notes on the build — DPDP compliance, hand-coded web development, and what we're learning from real client work.">
-<meta property="og:image" content="https://framecape.com/ironclad.png">
+<meta property="og:image" content="https://framecape.com/ironclad.webp">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://framecape.com/blog">
 <meta name="twitter:title" content="Web Development Blog | Framecape — Salem, Tamil Nadu">
 <meta name="twitter:description" content="Notes on the build — DPDP compliance, hand-coded web development, and what we're learning from real client work.">
-<meta name="twitter:image" content="https://framecape.com/ironclad.png">
+<meta name="twitter:image" content="https://framecape.com/ironclad.webp">
 
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
@@ -220,7 +220,7 @@ function renderBlogList(featured, posts) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.cdnfonts.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 ${styles}
 </head>
@@ -240,7 +240,7 @@ ${navHtml}
     <a href="https://framecape.com/#contact">Get in touch →</a>
   </div>
 </div>
-  <script src="/nav.js"></script>
+  
 </body>
 </html>`;
 }
