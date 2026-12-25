@@ -84,7 +84,7 @@
 
   /* 5. Contact strip + final CTA band, before the footer */
   var footer = document.querySelector('.footer-curtain, footer, .site-footer');
-  if (footer && !document.querySelector('.fc-final')) {
+  if (!document.querySelector('.fc-final')) {
     var strip = el('div', 'fc-contact-strip');
     strip.innerHTML =
       '<div class="fc-strip-inner"><span>' + REPLY + '</span>' +
@@ -101,7 +101,7 @@
       '<a class="btn btn-primary" href="' + CALENDLY + '" target="_blank" rel="noopener">Book a free call</a>' +
       '<a class="btn btn-white" href="mailto:' + EMAIL + '">Email us</a>' +
       '</div><p class="fc-reply">' + REPLY + '</p></div>';
-    footer.parentNode.insertBefore(strip, footer);
-    footer.parentNode.insertBefore(final, footer);
+    if (footer) { footer.parentNode.insertBefore(strip, footer); } else { document.body.appendChild(strip); }
+    if (footer) { footer.parentNode.insertBefore(final, footer); } else { document.body.appendChild(final); }
   }
 })();
