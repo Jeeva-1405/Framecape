@@ -1,7 +1,12 @@
 /* Framecape shared lead-generation helpers.
    Loaded on every docs/ page. Adds the header call button, WhatsApp
    button, sticky mobile bar, free-audit section, contact strip and the
-   final CTA band when the page does not already have them. */
+   final CTA band when the page does not already have them.
+   Final CTA copy is page-relevant: a page can set data-cta-title,
+   data-cta-text and data-cta-offer on <body>; otherwise the $1,000
+   offer default is used. The careers email address is never presented
+   as the sales route in hero or CTA copy — Calendly, WhatsApp and
+   phone lead; email stays in the footer and contact strip only. */
 (function () {
   var CALENDLY = 'https://calendly.com/framecapewebdevelopment/30min';
   var WHATSAPP = 'https://wa.me/919790555548';
@@ -11,6 +16,7 @@
   var REPLY = 'We reply within 24 hours.';
   var path = window.location.pathname;
   var isJobsPage = /careers|internship/.test(path);
+  var body = document.body;
 
   function el(tag, cls, html) {
     var n = document.createElement(tag);
@@ -21,14 +27,12 @@
 
   /* 1. Header: Book a free call, if the nav does not already link to Calendly */
   var keys = document.querySelector('.nav3-keys');
-    if (keys && !keys.querySelector('a[href*="calendly.com"]')) {
-    if (keys) {
-      var cta = el('a', 'nav3-key cta', 'Book a free call');
-      cta.href = CALENDLY;
-      cta.target = '_blank';
-      cta.rel = 'noopener';
-      keys.appendChild(cta);
-    }
+  if (keys && !keys.querySelector('a[href*="calendly.com"]')) {
+    var cta = el('a', 'nav3-key cta', 'Book a free call');
+    cta.href = CALENDLY;
+    cta.target = '_blank';
+    cta.rel = 'noopener';
+    keys.appendChild(cta);
   }
 
   /* 2. WhatsApp chat button */
@@ -82,24 +86,31 @@
     }
   }
 
-  /* 5. Contact strip + final CTA band, before the footer */
+  /* 5. Contact strip + final CTA band, before the footer.
+     Page-relevant CTA copy comes from body data attributes when set. */
   var footer = document.querySelector('.footer-curtain, footer, .site-footer');
   if (!document.querySelector('.fc-final')) {
+    var ctaTitle = (body.getAttribute('data-cta-title') || 'Tell us about your project.').trim();
+    var ctaText = (body.getAttribute('data-cta-text') || 'Book a free 30-minute call. We will tell you honestly whether we are the right fit, and what it will cost.').trim();
+    var ctaOffer = body.hasAttribute('data-cta-offer')
+      ? body.getAttribute('data-cta-offer').trim()
+      : OFFER;
     var strip = el('div', 'fc-contact-strip');
     strip.innerHTML =
       '<div class="fc-strip-inner"><span>' + REPLY + '</span>' +
-      '<a href="mailto:' + EMAIL + '">' + EMAIL + '</a>' +
+      '<a href="' + CALENDLY + '" target="_blank" rel="noopener">Book a free call</a>' +
       '<a href="' + TEL + '">+91 97905 55548</a>' +
-      '<a href="' + WHATSAPP + '" target="_blank" rel="noopener">WhatsApp us</a></div>';
+      '<a href="' + WHATSAPP + '" target="_blank" rel="noopener">WhatsApp us</a>' +
+      '<a href="mailto:' + EMAIL + '">' + EMAIL + '</a></div>';
     var final = el('section', 'fc-final');
     final.innerHTML =
       '<div class="fc-final-inner"><p class="eyebrow">Start</p>' +
-      '<h2>Tell us about your project.</h2>' +
-      '<p class="fc-offer">' + OFFER + '</p>' +
-      '<p>Book a free 30-minute call. We will tell you honestly whether we are the right fit, and what it will cost.</p>' +
+      '<h2>' + ctaTitle + '</h2>' +
+      (ctaOffer ? '<p class="fc-offer">' + ctaOffer + '</p>' : '') +
+      '<p>' + ctaText + '</p>' +
       '<div class="fc-final-actions">' +
       '<a class="btn btn-primary" href="' + CALENDLY + '" target="_blank" rel="noopener">Book a free call</a>' +
-      '<a class="btn btn-white" href="mailto:' + EMAIL + '">Email us</a>' +
+      '<a class="btn btn-white" href="' + WHATSAPP + '" target="_blank" rel="noopener">Chat on WhatsApp</a>' +
       '</div><p class="fc-reply">' + REPLY + '</p></div>';
     if (footer) { footer.parentNode.insertBefore(strip, footer); } else { document.body.appendChild(strip); }
     if (footer) { footer.parentNode.insertBefore(final, footer); } else { document.body.appendChild(final); }
