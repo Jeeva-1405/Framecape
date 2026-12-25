@@ -1,21 +1,17 @@
 /* Framecape shared lead-generation helpers.
    Loaded on every docs/ page. Adds the header call button, WhatsApp
-   button, sticky mobile bar, free-audit section, contact strip and the
-   final CTA band when the page does not already have them.
-   Final CTA copy is page-relevant: a page can set data-cta-title,
-   data-cta-text and data-cta-offer on <body>; otherwise the $1,000
-   offer default is used. The audit copy is page-relevant too: a page
-   sets data-audit-variant (website | app | seo | automation | partner)
-   and data-audit-after to place it. The careers email address is never
-   presented as the sales route in hero or CTA copy — Calendly, WhatsApp
-   and phone lead; email stays in the footer and contact strip only. */
+   button, sticky mobile bar and the free-audit section when the page
+   does not already have them.
+   The audit copy is page-relevant: a page sets data-audit-variant
+   (website | app | seo | automation | partner) and data-audit-after
+   to place it. Each page carries its own single closing block in its
+   own HTML — nothing is injected after it. The careers email address
+   is never presented as the sales route in hero or CTA copy — Calendly
+   and WhatsApp lead; email stays in the footer and contact cards only.
+   The mobile number is intentionally absent from the site. */
 (function () {
   var CALENDLY = 'https://calendly.com/framecapewebdevelopment/30min';
   var WHATSAPP = 'https://wa.me/919790555548';
-  var TEL = 'tel:+91979055548';
-  var EMAIL = 'careers@framecape.com';
-  var OFFER = '$1,000 \u2014 $500 to start, $500 before launch. Fixed quote, 10\u201314 day delivery, 2 revision rounds.';
-  var REPLY = 'We reply within 24 hours.';
   var path = window.location.pathname;
   var isJobsPage = /careers|internship/.test(path);
   var body = document.body;
@@ -107,12 +103,10 @@
     document.body.appendChild(wa);
   }
 
-  /* 3. Sticky mobile CTA bar: Call / WhatsApp / Book a call */
+  /* 3. Sticky mobile CTA bar: WhatsApp / Book a call */
   if (!document.querySelector('.fc-mobile-bar')) {
     var bar = el('nav', 'fc-mobile-bar');
     bar.setAttribute('aria-label', 'Contact');
-    var call = el('a', '', 'Call');
-    call.href = TEL;
     var wapp = el('a', '', 'WhatsApp');
     wapp.href = WHATSAPP;
     wapp.target = '_blank';
@@ -121,7 +115,6 @@
     book.href = CALENDLY;
     book.target = '_blank';
     book.rel = 'noopener';
-    bar.appendChild(call);
     bar.appendChild(wapp);
     bar.appendChild(book);
     document.body.appendChild(bar);
@@ -150,43 +143,8 @@
         '<ol>' + stepsHtml + '</ol></div>' +
         '<div class="fc-audit-box"><h3>' + copy.boxTitle + '</h3>' +
         '<p>' + copy.boxText + '</p>' +
-        '<a class="btn btn-primary" href="' + CALENDLY + '" target="_blank" rel="noopener">Get my free audit</a>' +
-        '<p class="fc-reply">' + REPLY + '</p></div></div>';
+        '<a class="btn btn-primary" href="' + CALENDLY + '" target="_blank" rel="noopener">Get my free audit</a></div></div>';
       hero.parentNode.insertBefore(audit, hero.nextSibling);
     }
-  }
-
-  /* 5. Contact strip + final CTA band, before the footer.
-     Page-relevant CTA copy comes from body data attributes when set.
-     The band is a full-width statement: copy on the left, the phone
-     number and both actions on the right. */
-  var footer = document.querySelector('.footer-curtain, footer, .site-footer');
-  if (!document.querySelector('.fc-final')) {
-    var ctaTitle = (body.getAttribute('data-cta-title') || 'Tell us about your project.').trim();
-    var ctaText = (body.getAttribute('data-cta-text') || 'Book a free 30-minute call. We will tell you honestly whether we are the right fit, and what it will cost.').trim();
-    var ctaOffer = body.hasAttribute('data-cta-offer')
-      ? body.getAttribute('data-cta-offer').trim()
-      : OFFER;
-    var strip = el('div', 'fc-contact-strip');
-    strip.innerHTML =
-      '<div class="fc-strip-inner"><span>' + REPLY + '</span>' +
-      '<a href="' + CALENDLY + '" target="_blank" rel="noopener">Book a free call</a>' +
-      '<a href="' + TEL + '">+91 97905 55548</a>' +
-      '<a href="' + WHATSAPP + '" target="_blank" rel="noopener">WhatsApp us</a>' +
-      '<a href="mailto:' + EMAIL + '">' + EMAIL + '</a></div>';
-    var final = el('section', 'fc-final');
-    final.innerHTML =
-      '<div class="fc-final-inner"><div>' +
-      '<h2>' + ctaTitle + '</h2>' +
-      (ctaOffer ? '<p class="fc-offer">' + ctaOffer + '</p>' : '') +
-      '<p>' + ctaText + '</p></div>' +
-      '<div class="fc-final-side">' +
-      '<a class="fc-final-phone" href="' + TEL + '">+91 97905 55548</a>' +
-      '<div class="fc-final-actions">' +
-      '<a class="btn btn-primary" href="' + CALENDLY + '" target="_blank" rel="noopener">Book a free call</a>' +
-      '<a class="btn btn-white" href="' + WHATSAPP + '" target="_blank" rel="noopener">Chat on WhatsApp</a>' +
-      '</div><p class="fc-reply">' + REPLY + '</p></div></div>';
-    if (footer) { footer.parentNode.insertBefore(strip, footer); } else { document.body.appendChild(strip); }
-    if (footer) { footer.parentNode.insertBefore(final, footer); } else { document.body.appendChild(final); }
   }
 })();
