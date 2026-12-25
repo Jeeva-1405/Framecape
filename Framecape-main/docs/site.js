@@ -20,8 +20,8 @@
   }
 
   /* 1. Header: Book a free call, if the nav does not already link to Calendly */
-  if (!document.querySelector('a[href*="calendly.com"]')) {
-    var keys = document.querySelector('.nav3-keys');
+  var keys = document.querySelector('.nav3-keys');
+    if (keys && !keys.querySelector('a[href*="calendly.com"]')) {
     if (keys) {
       var cta = el('a', 'nav3-key cta', 'Book a free call');
       cta.href = CALENDLY;
