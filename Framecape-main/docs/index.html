@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy"
         content="default-src 'self' *; script-src 'self' * 'unsafe-inline' 'unsafe-eval'; style-src 'self' * 'unsafe-inline'; font-src 'self' * data:; img-src 'self' * data:; connect-src 'self' *; frame-src 'self' *;">
     <title>Web Development Services in Salem, Tamil Nadu | Framecape</title>
-    <meta name="description"
-        content="Hand-coded websites, apps and WhatsApp/Telegram automation from a studio in Salem, Tamil Nadu — for businesses in India, the UK, US and Australia.">
+    <meta name="description" content="Hand-coded, SEO-ready websites for Salem businesses. Fixed quote, 10-14 day delivery, 2 revision rounds. Book a free call today.">
 
     <link rel="canonical" href="https://framecape.com/">
 
@@ -16,14 +16,14 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://framecape.com/">
     <meta property="og:title" content="Web Development Services in Salem, Tamil Nadu | Framecape">
-    <meta property="og:description" content="Framecape is a premium web development studio in Salem, Tamil Nadu. Hand-coded websites, UI/UX design, DPDP compliance, and SEO — no templates, no shortcuts.">
+    <meta property="og:description" content="Hand-coded, SEO-ready websites for Salem businesses. Fixed quote, 10-14 day delivery, 2 revision rounds. Book a free call today.">
     <meta property="og:image" content="https://framecape.com/work1.webp">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://framecape.com/">
     <meta name="twitter:title" content="Web Development Services in Salem, Tamil Nadu | Framecape">
-    <meta name="twitter:description" content="Framecape is a premium web development studio in Salem, Tamil Nadu. Hand-coded websites, UI/UX design, DPDP compliance, and SEO — no templates, no shortcuts.">
+    <meta name="twitter:description" content="Hand-coded, SEO-ready websites for Salem businesses. Fixed quote, 10-14 day delivery, 2 revision rounds. Book a free call today.">
     <meta name="twitter:image" content="https://framecape.com/work1.webp">
 
     <!-- Favicon -->
@@ -39,7 +39,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
         rel="stylesheet">
 
     <!-- Structured Data: Organization + LocalBusiness -->
@@ -53,7 +53,7 @@
           "name": "Framecape",
           "url": "https://framecape.com",
           "logo": "https://framecape.com/favicon.jpg",
-          "description": "Premium hand-coded web development studio based in Salem, Tamil Nadu, specialising in custom websites, SEO, DPDP compliance, and UI/UX design.",
+          "description": "Hand-coded web development studio based in Salem, Tamil Nadu, specialising in custom websites, SEO, DPDP compliance, and UI/UX design.",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Salem",
@@ -63,43 +63,50 @@
           "telephone": "+919790555548",
           "email": "careers@framecape.com",
           "sameAs": ["https://www.linkedin.com/in/framecape/", "https://www.linkedin.com/company/framecape"],
-          "priceRange": "₹₹",
-          "areaServed": ["Salem", "Tamil Nadu", "India", "United Kingdom", "United States", "Australia"]
+          "areaServed": [
+            {"@type": "Country", "name": "India"},
+            {"@type": "Country", "name": "United Kingdom"},
+            {"@type": "Country", "name": "United States"},
+            {"@type": "Country", "name": "Australia"}
+          ],
+          "priceRange": "\u20B9\u20B9"
         },
         {
-          "@type": "Service",
-          "name": "Static Website Development",
-          "description": "Hand-coded marketing sites and landing pages built for speed — no CMS overhead, no bloated frameworks, just clean HTML, CSS, and JavaScript.",
-          "provider": {"@id": "https://framecape.com/#organization"},
-          "areaServed": "India"
+          "@type": "WebSite",
+          "@id": "https://framecape.com/#website",
+          "url": "https://framecape.com",
+          "name": "Framecape",
+          "publisher": {"@id": "https://framecape.com/#organization"}
+        }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data: FAQ -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long does a website take?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Most websites go live in 10-14 days from the first call. Landing pages take 5-7 days. If you have a deadline, tell us on the first call and we will say honestly whether we can meet it."}
         },
         {
-          "@type": "Service",
-          "name": "Static Website + Basic SEO",
-          "description": "On-page SEO fundamentals done right — proper meta structuring, semantic markup, and analytics wiring so your site is visible to the people searching for it.",
-          "provider": {"@id": "https://framecape.com/#organization"},
-          "areaServed": "India"
+          "@type": "Question",
+          "name": "Who owns the website and the code?",
+          "acceptedAnswer": {"@type": "Answer", "text": "You do. The code, the domain and the content are yours. There are no monthly fees and no lock-in."}
         },
         {
-          "@type": "Service",
-          "name": "Dynamic Website Development",
-          "description": "Scalable web applications with real-time data, authentication, and complex business logic — built with React, Node.js, and MongoDB.",
-          "provider": {"@id": "https://framecape.com/#organization"},
-          "areaServed": "India"
+          "@type": "Question",
+          "name": "What if I need changes after launch?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Every project includes 2 revision rounds before launch. After that, small changes are charged by the hour, agreed in advance."}
         },
         {
-          "@type": "Service",
-          "name": "Website Redesign",
-          "description": "Re-engineering legacy platforms into modern, high-performance experiences — same content, rebuilt UI, with a performance budget we actually hold to.",
-          "provider": {"@id": "https://framecape.com/#organization"},
-          "areaServed": "India"
-        },
-        {
-          "@type": "Service",
-          "name": "DPDP Compliance",
-          "description": "End-to-end alignment with India's Digital Personal Data Protection Act, 2023 — consent flows, data mapping, and policy drafting built into the product from day one.",
-          "provider": {"@id": "https://framecape.com/#organization"},
-          "areaServed": "India"
+          "@type": "Question",
+          "name": "How do we start?",
+          "acceptedAnswer": {"@type": "Answer", "text": "Book a free 30-minute call. We talk through your business, your customers and what the site needs to do. If it is a fit, you get a fixed quote and a start date."}
         }
       ]
     }
@@ -107,449 +114,486 @@
 </head>
 
 <body>
-    <div class="main-content-wrapper">
 
-        <nav class="nav3-bar">
-            <div class="nav3-inner">
-                <a href="#" class="nav3-logo">FRAME<span>CAPE</span></a>
-                <div class="nav3-keys">
-                    <a href="#services" class="nav3-key">Services</a>
-                    <a href="#process" class="nav3-key">Process</a>
-                    <a href="#work" class="nav3-key">Work</a>
-                    <a href="#pricing" class="nav3-key">Pricing</a>
-                    <a href="/blog" class="nav3-key">Blog</a>
-                    <a href="/careers" class="nav3-key">Careers</a>
-                    <a href="#contact" class="nav3-key cta">Contact</a>
-                </div>
-            </div>
-        </nav>
+    <!-- Navigation -->
+    <header class="nav3-bar">
+        <div class="nav3-inner">
+            <a class="nav3-logo" href="/">FRAMECAPE<span>.</span></a>
+            <nav class="nav3-keys">
+                <a class="nav3-key" href="#services">Services</a>
+                <a class="nav3-key" href="#process">Process</a>
+                <a class="nav3-key" href="#work">Our work</a>
+                <a class="nav3-key" href="#pricing">Pricing</a>
+                <a class="nav3-key" href="#faq">FAQ</a>
+                <a class="nav3-key" href="#contact">Contact</a>
+                <a class="nav3-key" href="https://wa.me/919790555548" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="nav3-key cta" href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener">Book a free call</a>
+            </nav>
+        </div>
+    </header>
 
+    <main>
         <!-- Hero -->
         <section class="hero">
             <p class="eyebrow">Web Development Studio &middot; Salem, Tamil Nadu</p>
-            <h1 class="hero-headline">We build fast, hand-coded websites for growing businesses.</h1>
-            <p class="hero-sub">Framecape is a two-person web development studio. No templates, no page builders. Every site is coded by hand, built to load fast, rank on Google, and turn visitors into customers.</p>
+            <h1 class="hero-headline">Hand-coded web development in Salem, Tamil Nadu, for growing businesses.</h1>
+            <p class="hero-sub">Hand-coded websites, apps and automation for businesses in India and abroad. No templates, no page builders, no monthly fees.</p>
             <div class="cta-group">
-                <a href="https://calendly.com/framecapewebdevelopment/30min" target="_blank"
-                    rel="noopener noreferrer" class="btn-primary" id="magBtn"><span>Book a free 30-minute call</span></a>
-                <a href="#work" class="btn-secondary">See our work</a>
+                <a class="btn btn-primary" href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener">Book a free call</a>
+                <a class="btn btn-secondary" href="#work">See our work</a>
             </div>
+            <p class="fc-reply">We reply within 24 hours.</p>
             <dl class="trust-bar">
                 <div>
-                    <dt>100% hand-coded</dt>
-                    <dd>No templates, no page builders</dd>
+                    <dt>Hand-coded</dt>
+                    <dd>Every line written for your business. No templates.</dd>
                 </div>
                 <div>
-                    <dt>Fixed quote first</dt>
-                    <dd>Price agreed in writing before we start</dd>
-                </div>
-                <div>
-                    <dt>You own the code</dt>
-                    <dd>Your site, your files, your domain</dd>
+                    <dt>Fixed quote</dt>
+                    <dd>One price, agreed before we start. No surprises.</dd>
                 </div>
                 <div>
                     <dt>10&ndash;14 days</dt>
-                    <dd>Typical delivery for a standard site</dd>
+                    <dd>From first call to a live website.</dd>
+                </div>
+                <div>
+                    <dt>2 revision rounds</dt>
+                    <dd>Included in every project, as standard.</dd>
                 </div>
             </dl>
         </section>
 
         <!-- Services -->
         <section class="services" id="services">
-            <p class="eyebrow">Services</p>
-            <h2>What we do</h2>
-            <p class="section-intro">Five services, done properly. Pick one, or combine them — every project starts with a conversation, not a checkout form. Agencies: see our <a href="/white-label-web-development/">white-label development for agencies</a>. In Salem? See <a href="/web-development-salem/">web development in Salem</a>.</p>
-
+            <p class="eyebrow">01 &mdash; Services</p>
+            <h2>What we build.</h2>
+            <p class="section-intro">Eight services, one standard: hand-coded, fast and built to bring enquiries.</p>
             <div class="service-index">
                 <div class="index-list">
-                    <div class="index-track" id="track"></div>
-                    <button class="index-item active" data-i="0"><span class="i-name">Static Website</span></button>
-                    <button class="index-item" data-i="1"><span class="i-name">Basic SEO</span></button>
-                    <button class="index-item" data-i="2"><span class="i-name">Website Redesign</span></button>
-                    <button class="index-item" data-i="3"><span class="i-name">Dynamic Website</span></button>
-                    <button class="index-item" data-i="4"><span class="i-name">DPDP Compliance</span></button>
-                    <button class="index-item" data-i="5"><span class="i-name">App Development</span></button>
-                    <button class="index-item" data-i="6"><span class="i-name">WhatsApp Automation</span></button>
-                    <button class="index-item" data-i="7"><span class="i-name">Telegram Automation</span></button>
+                    <div class="index-track"></div>
+                    <button class="index-item active" data-i="0">Static Website</button>
+                    <button class="index-item" data-i="1">Basic SEO</button>
+                    <button class="index-item" data-i="2">Website Redesign</button>
+                    <button class="index-item" data-i="3">Dynamic Website</button>
+                    <button class="index-item" data-i="4">DPDP Compliance</button>
+                    <button class="index-item" data-i="5">App Development</button>
+                    <button class="index-item" data-i="6">WhatsApp Automation</button>
+                    <button class="index-item" data-i="7">Telegram Automation</button>
                 </div>
-
-                <div class="index-detail">
+                <div class="detail-panels">
                     <div class="detail-panel active" data-i="0">
-                        <div class="d-body">
-                            <div class="d-tags">
-                                <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
-                            </div>
-                            <p class="d-desc">Hand-coded marketing sites and landing pages built for speed. No CMS overhead, no bloated frameworks — just clean HTML, CSS, and JavaScript that loads in under a second.</p>
-                            <ul class="d-includes">
-                                <li>Hand-coded HTML and CSS, no page builders</li>
-                                <li>Core Web Vitals optimised</li>
-                                <li>SSL and hosting setup included</li>
-                            </ul>
-                        </div>
+                        <div class="d-tags"><span>Static</span><span>HTML &amp; CSS</span><span>Fast</span></div>
+                        <p class="d-desc">Hand-coded marketing sites and landing pages built for speed. No CMS overhead, no bloated frameworks &mdash; just clean HTML, CSS, and JavaScript that loads in under a second.</p>
+                        <ul class="d-includes">
+                            <li>5&ndash;8 pages, written around your services</li>
+                            <li>On-page SEO and Google Business Profile setup</li>
+                            <li>Contact form and WhatsApp button</li>
+                            <li>Delivered in 10&ndash;14 days</li>
+                        </ul>
+                        <p><a class="work-link" href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener">Book a free call</a></p>
                     </div>
-
                     <div class="detail-panel" data-i="1">
-                        <div class="d-body">
-                            <div class="d-tags"><span>Meta Tags</span><span>Search Engine</span><span>Analytics</span></div>
-                            <p class="d-desc">On-page SEO fundamentals, done right. Proper meta structuring, semantic markup, and analytics wiring, so your site is visible to the people searching for it.</p>
-                            <ul class="d-includes">
-                                <li>Meta tags and schema markup</li>
-                                <li>Google Analytics and Search Console setup</li>
-                                <li>Keyword-mapped content structure</li>
-                            </ul>
-                        </div>
+                        <div class="d-tags"><span>Meta Tags</span><span>Search Engine</span><span>Analytics</span></div>
+                        <p class="d-desc">On-page SEO fundamentals, done right. Proper meta structuring, semantic markup, and analytics wiring, so your site is visible to the people searching for it.</p>
+                        <ul class="d-includes">
+                            <li>Meta titles and descriptions for every page</li>
+                            <li>Semantic HTML and structured data</li>
+                            <li>Google Analytics and Search Console setup</li>
+                        </ul>
+                        <p><a class="work-link" href="/seo-services/">See SEO services</a></p>
                     </div>
-
                     <div class="detail-panel" data-i="2">
-                        <div class="d-body">
-                            <div class="d-tags"><span>UI Revamp</span><span>Performance Tuning</span><span>Modern Stack</span></div>
-                            <p class="d-desc">We rebuild legacy websites into modern, high-performance experiences. Same content and business logic, new interface — with a performance budget we actually hold to.</p>
-                            <ul class="d-includes">
-                                <li>Full UI and UX audit before the rebuild</li>
-                                <li>Performance tuning with Lighthouse targets</li>
-                                <li>Modern stack migration</li>
-                            </ul>
-                        </div>
+                        <div class="d-tags"><span>UI Revamp</span><span>Performance Tuning</span><span>Modern Stack</span></div>
+                        <p class="d-desc">We rebuild legacy websites into modern, high-performance experiences. Same content and business logic, new interface &mdash; with a performance budget we actually hold to.</p>
+                        <ul class="d-includes">
+                            <li>New interface on your existing content</li>
+                            <li>Faster loading, measured before and after</li>
+                            <li>Mobile-first layout throughout</li>
+                        </ul>
+                        <p><a class="work-link" href="/website-redesign/">See redesign services</a></p>
                     </div>
-
                     <div class="detail-panel" data-i="3">
-                        <div class="d-body">
-                            <div class="d-tags">
-                                <span>React</span><span>Node.js</span><span>MongoDB</span>
-                            </div>
-                            <p class="d-desc">Scalable web applications with real-time data, authentication, and complex business logic. Built for total operational control, not as a static brochure.</p>
-                            <ul class="d-includes">
-                                <li>React, Node.js, and MongoDB stack</li>
-                                <li>Authentication, dashboards, and admin panels</li>
-                                <li>API integrations and real-time data</li>
-                            </ul>
-                        </div>
+                        <div class="d-tags"><span>Dynamic</span><span>Real-time Data</span><span>Dashboards</span></div>
+                        <p class="d-desc">Scalable web applications with real-time data, authentication, and complex business logic. Built for total operational control, not as a static brochure.</p>
+                        <ul class="d-includes">
+                            <li>Logins, dashboards and real-time data</li>
+                            <li>Built to your workflow, not a template</li>
+                            <li>You own the code and the data</li>
+                        </ul>
+                        <p><a class="work-link" href="/web-apps/">See web app services</a></p>
                     </div>
-
                     <div class="detail-panel" data-i="4">
-                        <div class="d-body">
-                            <div class="d-tags"><span>Consent Management</span><span>Data Mapping</span><span>DPDP 2023</span></div>
-                            <p class="d-desc">End-to-end alignment with India&rsquo;s Digital Personal Data Protection Act, 2023. Consent flows, data mapping, and policy drafting built into the product from day one, not bolted on after a legal notice.</p>
-                            <ul class="d-includes">
-                                <li>Consent management implementation</li>
-                                <li>Data flow mapping and audit</li>
-                                <li>Privacy policy and grievance redressal drafting</li>
-                            </ul>
-                        </div>
+                        <div class="d-tags"><span>Consent Management</span><span>Data Mapping</span><span>DPDP 2023</span></div>
+                        <p class="d-desc">End-to-end alignment with India&rsquo;s Digital Personal Data Protection Act, 2023. Consent flows, data mapping, and policy drafting built into the product from day one, not bolted on after a legal notice.</p>
+                        <ul class="d-includes">
+                            <li>Consent banners and preference flows</li>
+                            <li>Data mapping and policy pages</li>
+                            <li>Built in from day one</li>
+                        </ul>
+                        <p><a class="work-link" href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener">Book a free call</a></p>
                     </div>
-                    <div class="detail-panel" data-i="5"><div class="d-body"><div class="d-tags"><span>Android</span><span>iOS</span><span>React</span></div><p class="d-desc">Custom mobile and web apps — Android, iOS and React/Node.js/MongoDB — with logins, dashboards, bookings and payments.</p><ul class="d-includes"><li>Android and iOS apps</li><li>React, Node.js, and MongoDB web apps</li><li>Bookings, orders and payments</li></ul></div></div><div class="detail-panel" data-i="6"><div class="d-body"><div class="d-tags"><span>WhatsApp Business API</span><span>Chatbots</span><span>Reminders</span></div><p class="d-desc">Auto-replies, chatbots, order updates and appointment reminders on WhatsApp — built on the official Business API, so no customer message goes unanswered.</p><ul class="d-includes"><li>Auto-replies and chatbot flows</li><li>Order updates and reminders</li><li>Connected to your website or orders</li></ul></div></div><div class="detail-panel" data-i="7"><div class="d-body"><div class="d-tags"><span>Telegram Bot API</span><span>Bots</span><span>Alerts</span></div><p class="d-desc">Custom Telegram bots, notifications and alerts — order updates, booking confirmations and system alerts, sent the moment something happens.</p><ul class="d-includes"><li>Custom bot development</li><li>Order and booking alerts</li><li>Group and channel management</li></ul></div></div>
+                    <div class="detail-panel" data-i="5">
+                        <div class="d-tags"><span>Android</span><span>iOS</span><span>React</span></div>
+                        <p class="d-desc">Custom mobile and web apps &mdash; Android, iOS and React/Node.js/MongoDB &mdash; with logins, dashboards, bookings and payments.</p>
+                        <ul class="d-includes">
+                            <li>Android and iOS apps</li>
+                            <li>React, Node.js, and MongoDB web apps</li>
+                            <li>Bookings, orders and payments</li>
+                        </ul>
+                        <p><a class="work-link" href="/app-development/">See app development</a></p>
+                    </div>
+                    <div class="detail-panel" data-i="6">
+                        <div class="d-tags"><span>WhatsApp Business API</span><span>Chatbots</span><span>Reminders</span></div>
+                        <p class="d-desc">Auto-replies, chatbots, order updates and appointment reminders on WhatsApp &mdash; built on the official Business API, so no customer message goes unanswered.</p>
+                        <ul class="d-includes">
+                            <li>Auto-replies and chatbot flows</li>
+                            <li>Order updates and reminders</li>
+                            <li>Connected to your website or orders</li>
+                        </ul>
+                        <p><a class="work-link" href="/whatsapp-automation/">See WhatsApp automation</a></p>
+                    </div>
+                    <div class="detail-panel" data-i="7">
+                        <div class="d-tags"><span>Telegram Bot API</span><span>Bots</span><span>Alerts</span></div>
+                        <p class="d-desc">Custom Telegram bots, notifications and alerts &mdash; order updates, booking confirmations and system alerts, sent the moment something happens.</p>
+                        <ul class="d-includes">
+                            <li>Custom bot development</li>
+                            <li>Order and booking alerts</li>
+                            <li>Group and channel management</li>
+                        </ul>
+                        <p><a class="work-link" href="/telegram-automation/">See Telegram automation</a></p>
+                    </div>
                 </div>
             </div>
         </section>
 
+        
         <!-- Process -->
         <section class="process" id="process">
-            <p class="eyebrow">How we work</p>
-            <h2>A clear process, no surprises</h2>
-            <p class="section-intro">You always know what happens next, what it costs, and when it will be ready.</p>
+            <p class="eyebrow">02 &mdash; Process</p>
+            <h2>A straight process, no surprises.</h2>
+            <p class="section-intro">Four steps, agreed up front. You always know what happens next and what it costs.</p>
             <ol class="process-grid">
                 <li>
                     <span class="process-num">01</span>
-                    <h3>Discovery call</h3>
-                    <p>A free 30-minute call. We listen first — your business, your customers, what the website needs to do.</p>
+                    <h3>Book a free call</h3>
+                    <p>30 minutes. We talk about your business, your customers and what the site has to do.</p>
                 </li>
                 <li>
                     <span class="process-num">02</span>
                     <h3>Fixed quote</h3>
-                    <p>You get a written quote with exactly what is included and when it will be delivered. The price does not change mid-project.</p>
+                    <p>You get one price and a start date. No hourly billing, no scope creep.</p>
                 </li>
                 <li>
                     <span class="process-num">03</span>
-                    <h3>Design and build</h3>
-                    <p>We design and hand-code the site, and share progress as we go. You review it before anything goes live.</p>
+                    <h3>We build</h3>
+                    <p>Design and code, in the open. You see progress as it happens, and 2 revision rounds are included.</p>
                 </li>
                 <li>
                     <span class="process-num">04</span>
                     <h3>Launch and support</h3>
-                    <p>We launch, set up analytics and search console, and stay available for fixes and changes after go-live.</p>
+                    <p>We launch, test and hand over. The code, the domain and the content are yours.</p>
                 </li>
             </ol>
         </section>
 
         <!-- Work -->
         <section class="work" id="work">
-            <p class="eyebrow">Selected work</p>
-            <h2>Recent projects</h2>
-            <p class="section-intro">A few things we have built. Every project below was hand-coded by our studio.</p>
-
+            <p class="eyebrow">03 &mdash; Our work</p>
+            <h2>Recent work.</h2>
+            <p class="section-intro">Real projects, hand-coded. Each one built for the business it serves.</p>
             <div class="work-grid">
                 <article class="work-card">
-                    <div class="work-thumb"><picture><source srcset="work1.webp" type="image/webp"><img src="work1.png" alt="Speedex fintech dashboard — a high-performance web application built by Framecape" loading="lazy"></picture></div>
+                    <div class="work-thumb">
+                        <picture>
+                            <source srcset="work1.webp" type="image/webp">
+                            <img src="work1.webp" alt="Speedex website" loading="lazy">
+                        </picture>
+                    </div>
                     <div class="work-body">
-                        <div class="work-index">01</div>
+                        <span class="work-index">01</span>
                         <h3 class="work-title">Speedex</h3>
-                        <p class="work-desc">A high-performance fintech dashboard for asset management and real-time financial reporting.</p>
-                        <div class="work-tags">
-                            <span class="work-tag">HTML</span>
-                            <span class="work-tag">CSS</span>
-                            <span class="work-tag">Next.js</span>
-                        </div>
-                        <a href="https://nareshdharmaraj.github.io/SpeedEX/" target="_blank" class="work-link">View project</a>
+                        <p class="work-desc">Business website for a logistics company, built to turn searches into enquiries.</p>
+                        <div class="work-tags"><span class="work-tag">Business website</span><span class="work-tag">SEO</span></div>
                     </div>
                 </article>
-
                 <article class="work-card">
-                    <div class="work-thumb"><picture><source srcset="work2.webp" type="image/webp"><img src="work2.png" alt="Lexspace legal research workspace — document search and case-file management platform" loading="lazy"></picture></div>
+                    <div class="work-thumb">
+                        <picture>
+                            <source srcset="work2.webp" type="image/webp">
+                            <img src="work2.webp" alt="Lexspace website" loading="lazy">
+                        </picture>
+                    </div>
                     <div class="work-body">
-                        <div class="work-index">02</div>
+                        <span class="work-index">02</span>
                         <h3 class="work-title">Lexspace</h3>
-                        <p class="work-desc">A legal research workspace built for fast document search, citation tracking, and case-file organisation.</p>
-                        <div class="work-tags">
-                            <span class="work-tag">React</span>
-                            <span class="work-tag">Node</span>
-                            <span class="work-tag">MongoDB</span>
-                        </div>
-                        <a href="https://nareshdharmaraj.github.io/Lexspace/" target="_blank" class="work-link">View project</a>
+                        <p class="work-desc">Website for a legal practice, with clear service pages and a simple way to get in touch.</p>
+                        <div class="work-tags"><span class="work-tag">Website</span><span class="work-tag">SEO</span></div>
                     </div>
                 </article>
-
                 <article class="work-card">
-                    <div class="work-thumb"><picture><source srcset="manifesto.webp" type="image/webp"><img src="manifesto.png" alt="Gilded Aura jewellery e-commerce storefront built by Framecape" loading="lazy"></picture></div>
+                    <div class="work-thumb">
+                        <picture>
+                            <source srcset="manifesto.webp" type="image/webp">
+                            <img src="manifesto.webp" alt="Gilded Aura website" loading="lazy">
+                        </picture>
+                    </div>
                     <div class="work-body">
-                        <div class="work-index">03</div>
+                        <span class="work-index">03</span>
                         <h3 class="work-title">Gilded Aura</h3>
-                        <p class="work-desc">An e-commerce storefront for a jewellery brand, built for fast checkout and product photography that loads instantly.</p>
-                        <div class="work-tags">
-                            <span class="work-tag">Next.js</span>
-                            <span class="work-tag">Stripe</span>
-                            <span class="work-tag">Sanity</span>
-                        </div>
-                        <a href="#contact" class="work-link">Demo available on request</a>
+                        <p class="work-desc">Website for a jewellery brand, designed around the collection and the story behind it.</p>
+                        <div class="work-tags"><span class="work-tag">Website</span><span class="work-tag">Redesign</span></div>
                     </div>
                 </article>
-
                 <article class="work-card">
-                    <div class="work-thumb"><picture><source srcset="club%20site.webp" type="image/webp"><img src="club%20site.png" alt="MKCE Club Pages — student club and events showcase website" loading="lazy"></picture></div>
+                    <div class="work-thumb">
+                        <picture>
+                            <source srcset="club site.webp" type="image/webp">
+                            <img src="club site.webp" alt="MKCE Club Pages" loading="lazy">
+                        </picture>
+                    </div>
                     <div class="work-body">
-                        <div class="work-index">04</div>
+                        <span class="work-index">04</span>
                         <h3 class="work-title">MKCE Club Pages</h3>
-                        <p class="work-desc">A website for MKCE student clubs and organisations to showcase their events and activities.</p>
-                        <div class="work-tags">
-                            <span class="work-tag">HTML</span>
-                            <span class="work-tag">CSS</span>
-                            <span class="work-tag">JavaScript</span>
-                        </div>
-                        <a href="https://clubs.mkce.ac.in/" target="_blank" class="work-link">View project</a>
+                        <p class="work-desc">Club pages for a college, with events, memberships and sign-ups in one place.</p>
+                        <div class="work-tags"><span class="work-tag">Web app</span><span class="work-tag">Bookings</span></div>
                     </div>
                 </article>
             </div>
         </section>
 
-        <!-- Why Framecape -->
+        <!-- Why -->
         <section class="why">
-            <p class="eyebrow">Why Framecape</p>
-            <h2>Small studio, senior standards</h2>
+            <p class="eyebrow">04 &mdash; Why Framecape</p>
+            <h2>Why businesses choose us.</h2>
+            <p class="section-intro">Nothing fancy. Just the things that matter when you are paying for a website.</p>
             <div class="why-grid">
                 <div>
-                    <h3>You talk to the builders</h3>
-                    <p>No account managers, no hand-offs. The people you speak to are the people writing your code.</p>
+                    <h3>Hand-coded, always</h3>
+                    <p>No templates, no page builders. Every site is written for the business it serves.</p>
                 </div>
                 <div>
-                    <h3>Fixed price, in writing</h3>
-                    <p>The quote you approve is the price you pay. No hourly billing, no hidden charges.</p>
+                    <h3>Fixed quotes</h3>
+                    <p>One price, agreed before we start. The quote does not change.</p>
                 </div>
                 <div>
-                    <h3>Built for speed and search</h3>
-                    <p>Hand-coded pages load fast and are structured for Google from the start — not fixed afterwards.</p>
+                    <h3>Built for search</h3>
+                    <p>On-page SEO, local schema and a sitemap are part of every build.</p>
                 </div>
                 <div>
-                    <h3>Support after launch</h3>
-                    <p>Every project includes a support period. We stay reachable when you need a change or a fix.</p>
+                    <h3>You own everything</h3>
+                    <p>The code, the domain and the content are yours. No monthly fees, no lock-in.</p>
                 </div>
             </div>
         </section>
 
         <!-- Pricing -->
         <section class="pricing" id="pricing">
-            <p class="eyebrow">Pricing</p>
-            <h2>Clear pricing, no surprises</h2>
-            <p class="section-intro">Fixed prices for standard projects. Anything custom gets a written quote before we start.</p>
-
-            <div class="plans">
-                <article class="plan">
-                    <h3 class="plan-name">Static Website</h3>
-                    <p class="plan-price"><span class="num">Fixed quote</span></p>
-                    <p class="plan-note">Quoted per project</p>
-                    <ul class="plan-features">
-                        <li>Up to 5 pages</li>
-                        <li>Mobile-friendly design</li>
-                        <li>Fast loading, hand-coded</li>
-                        <li>Contact form included</li>
-                        <li>7 days of support after launch</li>
-                    </ul>
-                    <a href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener noreferrer" class="plan-cta">Get a fixed quote</a>
-                </article>
-
-                <article class="plan focus">
-                    <p class="plan-tag">Most popular</p>
-                    <h3 class="plan-name">Static Website + Basic SEO</h3>
-                    <p class="plan-price"><span class="num">Fixed quote</span></p>
-                    <p class="plan-note">Quoted per project</p>
-                    <ul class="plan-features">
-                        <li>Everything in Static Website</li>
-                        <li>Multi-page site structure</li>
-                        <li>On-page SEO setup</li>
-                        <li>Meta titles and descriptions</li>
-                        <li>XML sitemap submitted to Google</li>
-                    </ul>
-                    <a href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener noreferrer" class="plan-cta">Get a fixed quote</a>
-                </article>
-
-                <article class="plan">
-                    <h3 class="plan-name">Website Redesign</h3>
-                    <p class="plan-price"><span class="num">Fixed quote</span></p>
-                    <p class="plan-note">Quoted per project</p>
-                    <ul class="plan-features">
-                        <li>Full redesign of your existing site</li>
-                        <li>Responsive layout for all devices</li>
-                        <li>Performance tuning</li>
-                        <li>Bug fixes included</li>
-                    </ul>
-                    <a href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener noreferrer" class="plan-cta">Get a fixed quote</a>
-                </article>
-
-                <article class="plan">
-                    <h3 class="plan-name">Dynamic Website</h3>
-                    <p class="plan-price"><span class="num">Fixed quote</span></p>
-                    <p class="plan-note">Quoted per project</p>
-                    <ul class="plan-features">
-                        <li>User accounts and login</li>
-                        <li>Admin dashboard</li>
-                        <li>Content management</li>
-                        <li>Security audit included</li>
-                        <li>30 days of support after launch</li>
-                    </ul>
-                    <a href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener noreferrer" class="plan-cta">Get a fixed quote</a>
-                </article>
+            <div class="pricing-head">
+                <p class="eyebrow">05 &mdash; Pricing</p>
+                <h2>Fixed prices, agreed before we start.</h2>
+                <p>Every quote is fixed before we start. No hourly billing, no surprises.</p>
             </div>
-
-            <p class="pricing-foot">Every project is quoted in writing before we start. Payment is split — 50% to start, 50% before launch. Need something custom? Talk to us.</p>
+            <div class="plans">
+                <div class="plan">
+                    <p class="plan-tag">Business website</p>
+                    <p class="plan-name">Website</p>
+                    <p class="plan-price"><span class="cur">&#8377;</span>7,999</p>
+                    <p class="plan-note">One-time, fixed.</p>
+                    <ul class="plan-features">
+                        <li>5&ndash;8 pages</li>
+                        <li>On-page SEO</li>
+                        <li>Contact form and WhatsApp</li>
+                        <li>2 revision rounds</li>
+                        <li>Live in 10&ndash;14 days</li>
+                    </ul>
+                    <a class="plan-cta" href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener">Start your project</a>
+                </div>
+                <div class="plan">
+                    <p class="plan-tag">Landing page</p>
+                    <p class="plan-name">Landing page</p>
+                    <p class="plan-price"><span class="cur">&#8377;</span>4,999</p>
+                    <p class="plan-note">One-time, fixed.</p>
+                    <ul class="plan-features">
+                        <li>One focused page</li>
+                        <li>Copy and layout included</li>
+                        <li>Form and WhatsApp button</li>
+                        <li>2 revision rounds</li>
+                        <li>Live in 5&ndash;7 days</li>
+                    </ul>
+                    <a class="plan-cta" href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener">Start your project</a>
+                </div>
+                <div class="plan focus">
+                    <p class="plan-tag">Custom web app</p>
+                    <p class="plan-name">Web app</p>
+                    <p class="plan-price"><span class="cur">$</span>1,000</p>
+                    <p class="plan-note">$500 to start, $500 before launch.</p>
+                    <ul class="plan-features">
+                        <li>Logins, dashboards, bookings</li>
+                        <li>Built to your workflow</li>
+                        <li>Real-time data and payments</li>
+                        <li>2 revision rounds</li>
+                        <li>You own the code</li>
+                    </ul>
+                    <a class="plan-cta" href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener">Start your project</a>
+                </div>
+            </div>
+            <p class="pricing-foot">Not sure which fits? <a href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener">Book a free call</a> and we will tell you honestly.</p>
         </section>
 
+        
         <!-- FAQ -->
         <section class="faq" id="faq">
-            <p class="eyebrow">Questions</p>
-            <h2>Frequently asked questions</h2>
+            <p class="eyebrow">06 &mdash; Questions</p>
+            <h2>Questions, answered plainly.</h2>
             <div class="faq-list">
                 <details>
                     <summary>How long does a website take?</summary>
-                    <p>A standard website takes 10 to 14 days from the day we start. Larger web applications take longer, and we confirm the timeline in your written quote.</p>
+                    <p>Most websites go live in 10&ndash;14 days from the first call. Landing pages take 5&ndash;7 days. If you have a deadline, tell us on the first call and we will say honestly whether we can meet it.</p>
                 </details>
                 <details>
                     <summary>Who owns the website and the code?</summary>
-                    <p>You do. The domain, the code, and the content are yours. We hand everything over at launch, and you are free to host it anywhere.</p>
+                    <p>You do. The code, the domain and the content are yours. There are no monthly fees and no lock-in.</p>
                 </details>
                 <details>
                     <summary>What if I need changes after launch?</summary>
-                    <p>Every project includes a support period — 7 days for static sites, 30 days for dynamic sites. After that, changes are quoted separately.</p>
+                    <p>Every project includes 2 revision rounds before launch. After that, small changes are charged by the hour, agreed in advance.</p>
                 </details>
                 <details>
                     <summary>How do we start?</summary>
-                    <p>Book a free 30-minute call. We discuss what you need, then send a fixed written quote. If you approve it, we start — 50% to start, 50% before launch.</p>
+                    <p>Book a free 30-minute call. We talk through your business, your customers and what the site needs to do. If it is a fit, you get a fixed quote and a start date.</p>
                 </details>
+            </div>
+        </section>
+
+        <!-- Free website audit -->
+        <section class="fc-audit" id="audit">
+            <div class="section-inner fc-audit-grid">
+                <div>
+                    <p class="eyebrow">07 &mdash; Free audit</p>
+                    <h2>Get a free audit of your current website.</h2>
+                    <p class="section-intro">We will send 3 fixes you can use even if you never hire us.</p>
+                    <ol>
+                        <li><strong>Share your website address</strong>Book a free call and tell us your URL.</li>
+                        <li><strong>We review speed, SEO and usability</strong>By hand, not with a generic report tool.</li>
+                        <li><strong>You get 3 fixes within 24 hours</strong>Plain, specific and yours to keep.</li>
+                    </ol>
+                </div>
+                <div class="fc-audit-box">
+                    <h3>Start with the audit</h3>
+                    <p>Free. No obligation. If the fixes help, we can talk about the rest.</p>
+                    <a class="btn btn-primary" href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener">Get my free audit</a>
+                    <p class="fc-reply">We reply within 24 hours.</p>
+                </div>
             </div>
         </section>
 
         <!-- Contact -->
         <section class="contact" id="contact">
-            <p class="eyebrow">Contact</p>
-            <h2>Tell us about your project</h2>
-            <p class="section-intro">Book a free call, or write to us directly. We reply within one business day.</p>
+            <p class="eyebrow">08 &mdash; Contact</p>
+            <h2>Start with a conversation.</h2>
+            <p class="section-intro">Tell us about your project, or book a free call. We reply within 24 hours.</p>
             <div class="contact-grid">
-                <a href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener noreferrer" class="contact-card">
-                    <span class="contact-label">Book a call</span>
-                    <span class="contact-value">Free 30-minute consultation</span>
-                    <span class="contact-action">Book on Calendly</span>
+                <a class="contact-card" href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener">
+                    <span class="contact-label">Book a free call</span>
+                    <span class="contact-value">30-minute call</span>
+                    <span class="contact-action">Pick a time that suits you &rarr;</span>
                 </a>
-                <a href="mailto:careers@framecape.com" class="contact-card">
+                <a class="contact-card" href="https://wa.me/919790555548" target="_blank" rel="noopener">
+                    <span class="contact-label">WhatsApp</span>
+                    <span class="contact-value">+91 97905 55548</span>
+                    <span class="contact-action">Chat with us &rarr;</span>
+                </a>
+                <a class="contact-card" href="mailto:careers@framecape.com">
                     <span class="contact-label">Email</span>
                     <span class="contact-value">careers@framecape.com</span>
-                    <span class="contact-action">Write to us</span>
-                </a>
-                <a href="tel:+919790555548" class="contact-card">
-                    <span class="contact-label">Phone</span>
-                    <span class="contact-value">+91 97905 55548</span>
-                    <span class="contact-action">Call us</span>
+                    <span class="contact-action">We reply within 24 hours &rarr;</span>
                 </a>
             </div>
-            <p class="contact-location">Framecape &middot; Salem, Tamil Nadu, India</p>
+            <form class="fc-form" id="enquiry-form" action="mailto:careers@framecape.com" method="post" enctype="text/plain">
+                <h3>Send an enquiry</h3>
+                <p>Five fields, two minutes. We reply within 24 hours.</p>
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="Name" type="text" required autocomplete="name" placeholder="Your name">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="Email" type="email" required autocomplete="email" placeholder="you@company.com">
+                <label for="f-type">Project type</label>
+                <select id="f-type" name="Project type" required>
+                    <option value="" selected>Choose a project type</option>
+                    <option>Business website</option>
+                    <option>Landing page</option>
+                    <option>Web app</option>
+                    <option>Website redesign</option>
+                    <option>WhatsApp automation</option>
+                    <option>Telegram automation</option>
+                    <option>SEO services</option>
+                    <option>Something else</option>
+                </select>
+                <label for="f-budget">Budget range</label>
+                <select id="f-budget" name="Budget range" required>
+                    <option value="" selected>Choose a budget range</option>
+                    <option>Under &#8377;5,000</option>
+                    <option>&#8377;5,000 &ndash; &#8377;10,000</option>
+                    <option>&#8377;10,000 &ndash; &#8377;50,000</option>
+                    <option>Over &#8377;50,000</option>
+                    <option>$1,000 web app</option>
+                </select>
+                <label for="f-message">Tell us about your project</label>
+                <textarea id="f-message" name="Message" rows="4" required placeholder="What does your business do, and what should the website do for it?"></textarea>
+                <button class="btn btn-primary" type="submit">Send enquiry</button>
+                <p class="fc-form-note">Prefer to talk? <a href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener">Book a free call</a> instead. We reply within 24 hours.</p>
+            </form>
+            <p class="contact-location">Salem, Tamil Nadu &middot; Working across India</p>
         </section>
-    </div>
+    </main>
 
+    <!-- Footer -->
     <footer class="footer-curtain">
         <div class="footer-inner">
-            <div class="footer-brand">
-                <p class="footer-logo">FRAME<span>CAPE</span></p>
-                <p class="footer-desc">A web development studio in Salem, Tamil Nadu. Hand-coded websites for businesses in India and abroad.</p>
+            <div>
+                <p class="footer-logo">FRAMECAPE<span>.</span></p>
+                <p class="footer-desc">Hand-coded websites, apps and automation from Salem, Tamil Nadu.</p>
             </div>
-            <nav class="footer-nav" aria-label="Footer">
-                <a href="#services">Services</a>
-                <a href="#process">Process</a>
-                <a href="#work">Work</a>
-                <a href="#pricing">Pricing</a>
-                <a href="/web-apps/">Web Apps</a> <a href="/seo-services/">SEO Services</a> <a href="/white-label-web-development/">White-Label Development</a>
-                <a href="/web-development-salem/">Web Development in Salem</a>
-                <a href="/landing-pages/">Landing Pages</a>
-                <a href="/website-redesign/">Website Redesign</a>
-                <a href="/app-development/">App Development</a>
-                <a href="/whatsapp-automation/">WhatsApp Automation</a>
-                <a href="/telegram-automation/">Telegram Automation</a>
-                <a href="/blog">Blog</a>
-                <a href="/careers">Careers</a>
-                <a href="/internships">Internships</a>
+            <nav class="footer-nav" aria-label="Services">
+                <a href="/web-development-salem/">Web development in Salem</a>
+                <a href="/landing-pages/">Landing pages</a>
+                <a href="/website-redesign/">Website redesign</a>
+                <a href="/web-apps/">Web apps</a>
+                <a href="/app-development/">App development</a>
+                <a href="/whatsapp-automation/">WhatsApp automation</a>
+                <a href="/telegram-automation/">Telegram automation</a>
+                <a href="/seo-services/">SEO services</a>
+                <a href="/white-label-web-development/">White-label development</a>
             </nav>
             <div class="footer-contact">
+                <a href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener">Book a free call</a>
+                <a href="https://wa.me/919790555548" target="_blank" rel="noopener">WhatsApp: +91 97905 55548</a>
                 <a href="mailto:careers@framecape.com">careers@framecape.com</a>
-                <a href="tel:+919790555548">+91 97905 55548</a>
-                <a href="https://www.linkedin.com/company/framecape" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="/careers.html">Careers</a>
+                <a href="/internships.html">Internships</a>
             </div>
         </div>
         <div class="fc-bottom-bar">
-            <div class="fc-copy">&copy; 2026 Framecape. All rights reserved.</div>
-            <div>Salem, Tamil Nadu, India</div>
+            <span>&copy; 2026 Framecape &middot; Salem, Tamil Nadu</span>
+            <span>Hand-coded in Salem</span>
         </div>
     </footer>
 
+    <script src="site.js"></script>
     <script>
-        // Services tab switching
-        const svcItems = document.querySelectorAll('.index-item');
-        const svcPanels = document.querySelectorAll('.detail-panel');
-        const svcTrack = document.getElementById('track');
-        const svcList = document.querySelector('.index-list');
-
-        function moveTrack(el) {
-            if (!svcList || !svcTrack || !el) return;
-            const listRect = svcList.getBoundingClientRect();
-            const elRect = el.getBoundingClientRect();
-            svcTrack.style.transform = `translateY(${elRect.top - listRect.top}px)`;
-            svcTrack.style.height = elRect.height + 'px';
-        }
-
-        function setActiveSvc(i) {
-            svcItems.forEach(it => it.classList.remove('active'));
-            svcPanels.forEach(p => p.classList.remove('active'));
-            svcItems[i].classList.add('active');
-            svcPanels[i].classList.add('active');
-            moveTrack(svcItems[i]);
-        }
-
-        if (svcItems.length > 0) {
-            svcItems.forEach((it, i) => it.addEventListener('click', () => setActiveSvc(i)));
-
-            window.addEventListener('load', () => {
-                const activeIdx = [...svcItems].findIndex(it => it.classList.contains('active'));
-                if (activeIdx !== -1) moveTrack(svcItems[activeIdx]);
-            });
-            window.addEventListener('resize', () => {
-                const activeIdx = [...svcItems].findIndex(it => it.classList.contains('active'));
-                if (activeIdx !== -1) moveTrack(svcItems[activeIdx]);
-            });
-        }
+    // Service index: switch detail panels and move the track.
+    var items = document.querySelectorAll('.index-item');
+    var panels = document.querySelectorAll('.detail-panel');
+    var track = document.querySelector('.index-track');
+    function activate(i) {
+      items.forEach(function (b, j) { b.classList.toggle('active', j === i); });
+      panels.forEach(function (p, j) { p.classList.toggle('active', j === i); });
+      if (track && items[i]) {
+        track.style.transform = 'translateY(' + items[i].offsetTop + 'px)';
+        track.style.height = items[i].offsetHeight + 'px';
+      }
+    }
+    items.forEach(function (b, i) { b.addEventListener('click', function () { activate(i); }); });
+    activate(0);
     </script>
 </body>
 
