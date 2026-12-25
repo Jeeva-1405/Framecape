@@ -150,7 +150,7 @@
         '<ol>' + stepsHtml + '</ol></div>' +
         '<div class="fc-audit-box"><h3>' + copy.boxTitle + '</h3>' +
         '<p>' + copy.boxText + '</p>' +
-        '<a class="fc-audit-link" href="' + CALENDLY + '" target="_blank" rel="noopener">Book a call to start yours &rarr;</a></div></div>';
+        '</div></div>';
       hero.parentNode.insertBefore(audit, hero.nextSibling);
     }
   }

@@ -37,14 +37,14 @@ ul { list-style: none }
 
 h2 { font-size: clamp(30px, 3.4vw, 40px); letter-spacing: -.02em }
 .section-intro { max-width: 620px; color: var(--grey); margin: 14px 0 0; font-size: 18px }
-.section { max-width: 1200px; margin: auto; padding: 96px 5vw }
+.section { max-width: 1320px; margin: auto; padding: 96px 5vw }
 /* Service-page sections share the .section container — without this they
    span the full viewport, so the FAQ and contact sit in a left column
    with most of the width empty. */
-.work, .services, .process, .why, .pricing, .faq, .contact { max-width: 1200px; margin: auto; padding: 96px 5vw }
+.work, .services, .process, .why, .pricing, .faq, .contact { max-width: 1320px; margin: auto; padding: 96px 5vw }
 .band-mist { background: var(--mist) }
 .band-black { background: var(--ink); color: #fff }
-.section-inner { max-width: 1200px; margin: 0 auto; padding: 96px 5vw }
+.section-inner { max-width: 1320px; margin: 0 auto; padding: 96px 5vw }
 
 /* ---- Header: minimal, 6 items + one red action ---- */
 .nav3-bar {
@@ -52,7 +52,7 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); letter-spacing: -.02em }
   background: var(--paper);
   border-bottom: 1px solid var(--hair);
 }
-.nav3-inner { max-width: 1200px; margin: auto; padding: 14px 5vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px }
+.nav3-inner { max-width: 1320px; margin: auto; padding: 14px 5vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px }
 .nav3-logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: .03em }
 .logo-mark { width: 44px; height: 24px; flex-shrink: 0; display: block }
 .logo-word { color: inherit }
@@ -76,7 +76,7 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); letter-spacing: -.02em }
 .btn-white:hover { background: var(--mist) }
 
 /* ---- Hero: one headline, one action, one large real visual ---- */
-.hero { max-width: 1200px; margin: auto; padding: 104px 5vw 96px }
+.hero { max-width: 1320px; margin: auto; padding: 104px 5vw 96px }
 .hero-headline { font-size: clamp(40px, 4.8vw, 56px); font-weight: 800; letter-spacing: -.03em; line-height: 1.04; max-width: 1000px }
 .hero-sub { max-width: 620px; color: var(--grey); font-size: 19px; margin-top: 16px }
 .cta-group { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px }
@@ -88,7 +88,7 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); letter-spacing: -.02em }
 .fact-strip i { font-style: normal; color: var(--red); margin: 0 12px }
 
 /* Screenshot in a browser frame (real project screenshot, not a wireframe) */
-.shot { background: #fff; border: 1px solid var(--hair); border-radius: 12px; overflow: hidden; box-shadow: 0 24px 48px rgba(17, 17, 17, .08) }
+.shot { background: var(--mist); border: 1px solid var(--hair); border-radius: 12px; overflow: hidden; box-shadow: 0 24px 48px rgba(17, 17, 17, .08) }
 .shot img { width: 100%; height: auto; display: block }
 .mock-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--mist); border-bottom: 1px solid var(--hair) }
 .mock-dot { width: 10px; height: 10px; border-radius: 50%; background: #D8D8D8 }
@@ -136,7 +136,7 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); letter-spacing: -.02em }
 
 /* ---- Proof band: one dated, checkable fact ---- */
 .proof-band { background: var(--ink); color: #fff; padding: 88px 5vw }
-.proof-inner { max-width: 1200px; margin: auto; display: flex; align-items: baseline; gap: 28px; flex-wrap: wrap }
+.proof-inner { max-width: 1320px; margin: auto; display: flex; align-items: baseline; gap: 28px; flex-wrap: wrap }
 .proof-num { font-size: clamp(56px, 7vw, 88px); font-weight: 800; letter-spacing: -.03em; color: var(--red); line-height: 1 }
 .proof-text { font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -.01em; max-width: 640px; line-height: 1.25 }
 .proof-date { display: block; margin-top: 10px; font-size: 14px; font-weight: 400; color: #9A9A9A }
@@ -211,7 +211,7 @@ a.contact-item:hover .contact-value { color: var(--red) }
 
 /* ---- Footer: compact ---- */
 .footer-curtain { background: var(--paper); color: var(--ink); padding: 48px 5vw 28px; border-top: 1px solid var(--hair) }
-.footer-inner { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px }
+.footer-inner { max-width: 1320px; margin: auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px }
 .footer-logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: .03em }
 .footer-logo .logo-dot { color: var(--red) }
 .footer-desc { color: var(--grey); font-size: 14.5px; margin-top: 12px; max-width: 340px }
@@ -220,7 +220,7 @@ a.contact-item:hover .contact-value { color: var(--red) }
 .footer-nav a, .footer-contact a { color: var(--grey) }
 .footer-nav a:hover, .footer-contact a:hover { color: var(--red) }
 .fc-bottom-bar {
-  max-width: 1200px; margin: 40px auto 0; padding-top: 20px;
+  max-width: 1320px; margin: 40px auto 0; padding-top: 20px;
   border-top: 1px solid var(--hair); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
   font-size: 13px; color: var(--faint);
 }
@@ -235,8 +235,6 @@ a.contact-item:hover .contact-value { color: var(--red) }
 .fc-audit-box { background: var(--mist); border: 1px solid var(--hair); border-radius: 8px; padding: 32px }
 .fc-audit-box h3 { font-size: 22px; margin-bottom: 8px }
 .fc-audit-box p { color: var(--grey); font-size: 16px }
-.fc-audit-link { display: inline-block; margin-top: 20px; font-size: 15px; font-weight: 600; color: var(--red) }
-.fc-audit-link:hover { text-decoration: underline }
 .fc-form { background: var(--white); border: 1px solid var(--hair); border-radius: 8px; padding: 32px; margin-top: 48px }
 .fc-form h3 { font-size: 22px; margin-bottom: 6px }
 .fc-form > p { color: var(--grey); font-size: 15px; margin-bottom: 8px }
