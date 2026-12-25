@@ -8,6 +8,8 @@
    own HTML — nothing is injected after it. The careers email address
    is never presented as the sales route in hero or CTA copy — Calendly
    and WhatsApp lead; email stays in the footer and contact cards only.
+   The audit reads as a mid-page service section ("What the free audit covers"),
+   never as a closing ask — it carries no button, only a plain text link.
    The mobile number is intentionally absent from the site. */
 (function () {
   var CALENDLY = 'https://calendly.com/framecapewebdevelopment/30min';
@@ -27,59 +29,64 @@
      "website" is the default. */
   var AUDITS = {
     website: {
-      title: 'Get a free audit of your current website.',
-      intro: 'We will send 3 fixes you can use even if you never hire us.',
+      eyebrow: 'Free audit - what is included',
+      title: 'What the free audit covers.',
+      intro: 'Every website project starts with a free audit. We send 3 fixes you can use even if you never hire us.',
       steps: [
         ['Share your website address', 'Tell us your URL on the call.'],
         ['We review speed, SEO and usability', 'By hand, not with a generic report tool.'],
         ['You get 3 fixes the next working day', 'Plain, specific and yours to keep.']
       ],
-      boxTitle: 'Start with the audit',
-      boxText: 'Free. No obligation. If the fixes help, we can talk about the rest.'
+      boxTitle: 'Free, no obligation',
+      boxText: 'If the fixes help, we can talk about the rest.'
     },
     app: {
-      title: 'Get a free review of your app idea.',
-      intro: 'We will tell you honestly what it will take to build \u2014 and what it should cost.',
+      eyebrow: 'Free review - what is included',
+      title: 'What the free app review covers.',
+      intro: 'Every app project starts with a free review. We tell you honestly what it will take to build - and what it should cost.',
       steps: [
         ['Share what the app must do', 'Tell us the idea, the users and the must-haves on the call.'],
         ['We review scope, stack and cost', 'By hand, not with a generic estimator.'],
         ['You get a fixed quote the next working day', 'Plain, specific and yours to keep.']
       ],
-      boxTitle: 'Start with the review',
-      boxText: 'Free. No obligation. If the quote makes sense, we can talk about the build.'
+      boxTitle: 'Free, no obligation',
+      boxText: 'If the quote makes sense, we can talk about the build.'
     },
     seo: {
-      title: 'Get a free SEO audit of your website.',
-      intro: 'We will send 3 fixes you can use even if you never hire us.',
+      eyebrow: 'Free audit - what is included',
+      title: 'What the free SEO audit covers.',
+      intro: 'Every SEO project starts with a free audit. We send 3 fixes you can use even if you never hire us.',
       steps: [
         ['Share your website address', 'Tell us your URL on the call.'],
         ['We review technical SEO, content and local search', 'By hand, not with a generic report tool.'],
         ['You get 3 fixes the next working day', 'Plain, specific and yours to keep.']
       ],
-      boxTitle: 'Start with the audit',
-      boxText: 'Free. No obligation. If the fixes help, we can talk about the rest.'
+      boxTitle: 'Free, no obligation',
+      boxText: 'If the fixes help, we can talk about the rest.'
     },
     automation: {
-      title: 'Get a free automation review.',
-      intro: 'Tell us the repetitive work. We will tell you honestly what can be automated \u2014 and what it would save.',
+      eyebrow: 'Free review - what is included',
+      title: 'What the free automation review covers.',
+      intro: 'Every automation project starts with a free review. We tell you honestly what can be automated - and what it would save.',
       steps: [
         ['Share the task you repeat', 'Tell us what your team does by hand today, on the call.'],
         ['We review the workflow and the tools', 'By hand, against the official WhatsApp or Telegram API.'],
         ['You get a plain answer the next working day', 'What can be automated, what it costs, and what it saves.']
       ],
-      boxTitle: 'Start with the review',
-      boxText: 'Free. No obligation. If the numbers make sense, we can talk about the build.'
+      boxTitle: 'Free, no obligation',
+      boxText: 'If the numbers make sense, we can talk about the build.'
     },
     partner: {
-      title: 'Get a free audit for your client\u2019s website.',
-      intro: 'Send us a client site. We will send 3 fixes you can pass on \u2014 white-label, under your name.',
+      eyebrow: 'Free audit - what is included',
+      title: 'What the free client audit covers.',
+      intro: 'Send us a client site. We send 3 fixes you can pass on - white-label, under your name.',
       steps: [
-        ['Share the client website', 'Share the URL on the call \u2014 no client contact from us, ever.'],
+        ['Share the client website', 'Share the URL on the call - no client contact from us, ever.'],
         ['We review speed, SEO and usability', 'By hand, not with a generic report tool.'],
         ['You get 3 fixes the next working day', 'Plain, specific, and ready to pass on to your client.']
       ],
-      boxTitle: 'Start with the audit',
-      boxText: 'Free. No obligation. White-label, under your brand.'
+      boxTitle: 'Free, no obligation',
+      boxText: 'White-label, under your brand.'
     }
   };
 
@@ -137,13 +144,13 @@
       var audit = el('section', 'fc-audit');
       audit.innerHTML =
         '<div class="section-inner fc-audit-grid">' +
-        '<div><p class="eyebrow">Free audit</p>' +
+        '<div><p class="eyebrow">' + copy.eyebrow + '</p>' +
         '<h2>' + copy.title + '</h2>' +
         '<p class="section-intro">' + copy.intro + '</p>' +
         '<ol>' + stepsHtml + '</ol></div>' +
         '<div class="fc-audit-box"><h3>' + copy.boxTitle + '</h3>' +
         '<p>' + copy.boxText + '</p>' +
-        '<a class="btn btn-primary" href="' + CALENDLY + '" target="_blank" rel="noopener">Get my free audit</a></div></div>';
+        '<a class="fc-audit-link" href="' + CALENDLY + '" target="_blank" rel="noopener">Book a call to start yours &rarr;</a></div></div>';
       hero.parentNode.insertBefore(audit, hero.nextSibling);
     }
   }
