@@ -23,13 +23,6 @@ const navHtml = `
 
 const footerHtml = `
 <footer class=\"footer-curtain\">
-        <div class=\"footer-talk\">
-            <h2>Let&rsquo;s talk<span class=\"logo-dot\">.</span></h2>
-            <p>Tell us about your project &mdash; or just say hello.</p>
-        </div>
-        <div class=\"footer-big\">
-            <a href=\"mailto:careers@framecape.com\">careers@framecape.com</a>
-        </div>
         <div class=\"footer-inner\">
             <div>
                 <p class=\"footer-logo\"><svg class=\"logo-mark\" viewBox=\"0 0 88 48\" aria-hidden=\"true\"><polygon points=\"0,0 32,24 0,48 12,48 44,24 12,0\" fill=\"#000000\"/><polygon points=\"22,0 54,24 22,48 34,48 66,24 34,0\" fill=\"#CBCBCB\"/><polygon points=\"44,0 76,24 44,48 56,48 88,24 56,0\" fill=\"#E71F1F\"/></svg><span class=\"logo-word\">FRAMECAPE<span class=\"logo-dot\">.</span></span></p>

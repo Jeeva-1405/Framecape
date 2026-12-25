@@ -197,6 +197,7 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); letter-spacing: -.02em }
 /* ---- Contact: large links, then the enquiry form ---- */
 #contact { padding-bottom: 56px }
 .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px }
+.contact-grid-two { grid-template-columns: repeat(2, 1fr) }
 .contact-item { border-top: 2px solid var(--ink); padding-top: 18px }
 .contact-label { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); display: block; margin-bottom: 8px }
 .contact-value { font-size: 20px; font-weight: 700; letter-spacing: -.01em }
@@ -204,15 +205,8 @@ h2 { font-size: clamp(30px, 3.4vw, 40px); letter-spacing: -.02em }
 a.contact-item:hover .contact-value { color: var(--red) }
 .contact-location { margin-top: 28px; color: var(--grey); font-size: 14.5px }
 
-/* ---- Footer: contact-led ---- */
-.footer-curtain { background: var(--paper); color: var(--ink); padding: 88px 5vw 28px; border-top: 1px solid var(--hair) }
-.footer-talk { max-width: 1200px; margin: 0 auto 48px }
-.footer-talk h2 { font-size: clamp(40px, 5vw, 56px); font-weight: 800; letter-spacing: -.03em }
-.footer-talk h2 .logo-dot { color: var(--red) }
-.footer-talk p { color: var(--grey); font-size: 17px; margin-top: 12px; max-width: 560px }
-.footer-big { max-width: 1200px; margin: 0 auto 64px; display: flex; gap: 16px 48px; flex-wrap: wrap }
-.footer-big a { font-size: clamp(20px, 2.4vw, 26px); font-weight: 700; letter-spacing: -.01em }
-.footer-big a:hover { color: var(--red) }
+/* ---- Footer: compact ---- */
+.footer-curtain { background: var(--paper); color: var(--ink); padding: 48px 5vw 28px; border-top: 1px solid var(--hair) }
 .footer-inner { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px }
 .footer-logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: .03em }
 .footer-logo .logo-dot { color: var(--red) }
@@ -222,7 +216,7 @@ a.contact-item:hover .contact-value { color: var(--red) }
 .footer-nav a, .footer-contact a { color: var(--grey) }
 .footer-nav a:hover, .footer-contact a:hover { color: var(--red) }
 .fc-bottom-bar {
-  max-width: 1200px; margin: 64px auto 0; padding-top: 20px;
+  max-width: 1200px; margin: 40px auto 0; padding-top: 20px;
   border-top: 1px solid var(--hair); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
   font-size: 13px; color: var(--faint);
 }

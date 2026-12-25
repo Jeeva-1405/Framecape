@@ -30,9 +30,9 @@
       title: 'Get a free audit of your current website.',
       intro: 'We will send 3 fixes you can use even if you never hire us.',
       steps: [
-        ['Share your website address', 'Book a free call and tell us your URL.'],
+        ['Share your website address', 'Tell us your URL on the call.'],
         ['We review speed, SEO and usability', 'By hand, not with a generic report tool.'],
-        ['You get 3 fixes within 24 hours', 'Plain, specific and yours to keep.']
+        ['You get 3 fixes the next working day', 'Plain, specific and yours to keep.']
       ],
       boxTitle: 'Start with the audit',
       boxText: 'Free. No obligation. If the fixes help, we can talk about the rest.'
@@ -41,9 +41,9 @@
       title: 'Get a free review of your app idea.',
       intro: 'We will tell you honestly what it will take to build \u2014 and what it should cost.',
       steps: [
-        ['Share what the app must do', 'Book a free call and tell us the idea, the users and the must-haves.'],
+        ['Share what the app must do', 'Tell us the idea, the users and the must-haves on the call.'],
         ['We review scope, stack and cost', 'By hand, not with a generic estimator.'],
-        ['You get a fixed quote within 24 hours', 'Plain, specific and yours to keep.']
+        ['You get a fixed quote the next working day', 'Plain, specific and yours to keep.']
       ],
       boxTitle: 'Start with the review',
       boxText: 'Free. No obligation. If the quote makes sense, we can talk about the build.'
@@ -52,9 +52,9 @@
       title: 'Get a free SEO audit of your website.',
       intro: 'We will send 3 fixes you can use even if you never hire us.',
       steps: [
-        ['Share your website address', 'Book a free call and tell us your URL.'],
+        ['Share your website address', 'Tell us your URL on the call.'],
         ['We review technical SEO, content and local search', 'By hand, not with a generic report tool.'],
-        ['You get 3 fixes within 24 hours', 'Plain, specific and yours to keep.']
+        ['You get 3 fixes the next working day', 'Plain, specific and yours to keep.']
       ],
       boxTitle: 'Start with the audit',
       boxText: 'Free. No obligation. If the fixes help, we can talk about the rest.'
@@ -63,9 +63,9 @@
       title: 'Get a free automation review.',
       intro: 'Tell us the repetitive work. We will tell you honestly what can be automated \u2014 and what it would save.',
       steps: [
-        ['Share the task you repeat', 'Book a free call and tell us what your team does by hand today.'],
+        ['Share the task you repeat', 'Tell us what your team does by hand today, on the call.'],
         ['We review the workflow and the tools', 'By hand, against the official WhatsApp or Telegram API.'],
-        ['You get a plain answer within 24 hours', 'What can be automated, what it costs, and what it saves.']
+        ['You get a plain answer the next working day', 'What can be automated, what it costs, and what it saves.']
       ],
       boxTitle: 'Start with the review',
       boxText: 'Free. No obligation. If the numbers make sense, we can talk about the build.'
@@ -74,19 +74,19 @@
       title: 'Get a free audit for your client\u2019s website.',
       intro: 'Send us a client site. We will send 3 fixes you can pass on \u2014 white-label, under your name.',
       steps: [
-        ['Share the client website', 'Book a free call and tell us the URL \u2014 no client contact from us, ever.'],
+        ['Share the client website', 'Share the URL on the call \u2014 no client contact from us, ever.'],
         ['We review speed, SEO and usability', 'By hand, not with a generic report tool.'],
-        ['You get 3 fixes within 24 hours', 'Plain, specific, and ready to pass on to your client.']
+        ['You get 3 fixes the next working day', 'Plain, specific, and ready to pass on to your client.']
       ],
       boxTitle: 'Start with the audit',
       boxText: 'Free. No obligation. White-label, under your brand.'
     }
   };
 
-  /* 1. Header: Book a free call, if the nav does not already link to Calendly */
+  /* 1. Header: Book a call, if the nav does not already link to Calendly */
   var keys = document.querySelector('.nav3-keys');
   if (keys && !keys.querySelector('a[href*="calendly.com"]')) {
-    var cta = el('a', 'nav3-key cta', 'Book a free call');
+    var cta = el('a', 'nav3-key cta', 'Book a call');
     cta.href = CALENDLY;
     cta.target = '_blank';
     cta.rel = 'noopener';
