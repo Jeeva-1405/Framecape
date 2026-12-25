@@ -65,9 +65,13 @@
     document.body.appendChild(bar);
   }
 
-  /* 4. Free website audit, after the hero (service and home pages only) */
+  /* 4. Free website audit, after the hero (service and home pages only).
+     A page can set data-audit-after on <body> to place it after another
+     section instead (e.g. after the offer on /web-apps/). */
   if (!isJobsPage && !document.querySelector('.fc-audit')) {
-    var hero = document.querySelector('.hero, .service-hero');
+    var anchorSel = body.getAttribute('data-audit-after');
+    var anchor = anchorSel ? document.querySelector(anchorSel) : null;
+    var hero = anchor || document.querySelector('.hero, .service-hero');
     if (hero && hero.parentNode) {
       var audit = el('section', 'fc-audit');
       audit.innerHTML =
