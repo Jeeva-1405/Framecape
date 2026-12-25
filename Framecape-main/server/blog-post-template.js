@@ -15,7 +15,7 @@ const navHtml = `
         <a href="/careers" class="nav3-key">CAREERS</a>
         <a href="/internships" class="nav3-key">INTERNSHIPS</a>
         <a href="/blog" class="nav3-key active">BLOG</a>
-        <a href="/#contact" class="nav3-key cta">CONTACT ↵</a>
+        <a href="https://calendly.com/framecapewebdevelopment/30min" class="nav3-key cta">BOOK A FREE CALL ↵</a>
       </div>
     </div>
   </nav>
@@ -24,12 +24,12 @@ const navHtml = `
 const postStyles = `
 <style>
   :root {
-    --paper: #F8F6F1;
-    --ink: #17140F;
+    --paper: #FAF9F6;
+    --ink: #101828;
     --steel: #6B6660;
     --fog: #A39E96;
     --line: rgba(23, 20, 15, 0.12);
-    --red: #E8362A;
+    --red: #14532D;
     --white: #FFFFFF;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -49,7 +49,7 @@ const postStyles = `
 
   /* Breadcrumb */
   .article-crumb {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'IBM Plex Mono', monospace;
     font-size: 11px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -85,7 +85,7 @@ const postStyles = `
 
   /* Title block */
   .article-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'IBM Plex Mono', monospace;
     font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -93,7 +93,7 @@ const postStyles = `
     margin-bottom: 16px;
   }
   .article-title {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-weight: 700;
     font-size: clamp(30px, 5vw, 46px);
     line-height: 1.1;
@@ -107,7 +107,7 @@ const postStyles = `
     align-items: center;
     gap: 20px;
     flex-wrap: wrap;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'IBM Plex Mono', monospace;
     font-size: 11.5px;
     color: var(--fog);
     padding-bottom: 28px;
@@ -120,14 +120,14 @@ const postStyles = `
   .article-body { font-size: 17px; line-height: 1.75; color: var(--ink); }
   .article-body p { margin-bottom: 24px; }
   .article-body h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: clamp(22px, 3vw, 28px);
     font-weight: 700;
     margin: 52px 0 18px;
     line-height: 1.2;
   }
   .article-body h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: clamp(18px, 2.5vw, 22px);
     font-weight: 600;
     margin: 36px 0 14px;
@@ -163,14 +163,14 @@ const postStyles = `
     gap: 12px;
   }
   .inline-cta-label {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: 'IBM Plex Mono', monospace;
     font-size: 10px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--red);
   }
   .inline-cta h4 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 18px;
     font-weight: 600;
     line-height: 1.3;
@@ -224,7 +224,7 @@ const postStyles = `
     padding: 0 24px;
   }
   .more-strip h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 22px;
     font-weight: 700;
     margin-bottom: 20px;
@@ -244,8 +244,8 @@ const postStyles = `
     transition: border-color 0.15s;
   }
   .more-card:hover { border-color: var(--ink); }
-  .more-card-date { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--fog); margin-bottom: 8px; }
-  .more-card h4 { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; line-height: 1.3; }
+  .more-card-date { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--fog); margin-bottom: 8px; }
+  .more-card h4 { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 600; line-height: 1.3; }
 
   @media (max-width: 640px) {
     .article-outer { padding: 100px 20px 60px; }
@@ -324,7 +324,7 @@ function renderBlogPost(post, allPosts) {
   `).join('');
 
   const canonicalUrl = `https://framecape.com/blog/${post.slug}`;
-  const ogImage = post.image || 'https://framecape.com/ironclad.png';
+  const ogImage = post.image || 'https://framecape.com/ironclad.webp';
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -370,13 +370,13 @@ function renderBlogPost(post, allPosts) {
   // Truncate description to 160 chars for meta
   const metaDesc = post.description.length > 160
     ? post.description.slice(0, 157) + '...'
-    : post.description;
+    : post.description; const shortTitle = (t => { t = t.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s+—\s+.*$/, '').trim(); const s = ' | Framecape'; if (t.length + s.length > 60) { t = t.slice(0, 60 - s.length).trimEnd(); const c = t.lastIndexOf(' '); if (c > 0) t = t.slice(0, c); } return t; })(post.title || '');
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>${post.title} | Framecape Blog</title>
+<title>${shortTitle} | Framecape</title>
 <meta name="description" content="${metaDesc}">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -384,13 +384,13 @@ function renderBlogPost(post, allPosts) {
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="${canonicalUrl}">
-<meta property="og:title" content="${post.title} | Framecape Blog">
+<meta property="og:title" content="${shortTitle} | Framecape">
 <meta property="og:description" content="${metaDesc}">
 <meta property="og:image" content="${ogImage}">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="${canonicalUrl}">
-<meta name="twitter:title" content="${post.title} | Framecape Blog">
+<meta name="twitter:title" content="${shortTitle} | Framecape">
 <meta name="twitter:description" content="${metaDesc}">
 <meta name="twitter:image" content="${ogImage}">
 
@@ -408,7 +408,7 @@ ${JSON.stringify(jsonLd, null, 2)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.cdnfonts.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 ${postStyles}
 </head>
@@ -462,7 +462,7 @@ ${navHtml}
   </div>` : ''}
 </main>
 
-<script src="/nav.js"></script>
+
 </body>
 </html>`;
 }
