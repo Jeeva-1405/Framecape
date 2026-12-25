@@ -7,7 +7,7 @@
 const navHtml = `
   <header class="nav3-bar">
     <div class="nav3-inner">
-      <a class="nav3-logo" href="/"><span class="logo-mark"></span><span class="logo-word">FRAMECAPE<span class="logo-dot">.</span></span></a>
+      <a class="nav3-logo" href="/"><svg class=\"logo-mark\" viewBox=\"0 0 88 48\" aria-hidden=\"true\"><polygon points=\"0,0 32,24 0,48 12,48 44,24 12,0\" fill=\"#000000\"/><polygon points=\"22,0 54,24 22,48 34,48 66,24 34,0\" fill=\"#CBCBCB\"/><polygon points=\"44,0 76,24 44,48 56,48 88,24 56,0\" fill=\"#E71F1F\"/></svg><span class="logo-word">FRAMECAPE<span class="logo-dot">.</span></span></a>
       <nav class="nav3-keys">
         <a class="nav3-key" href="/#services">Services</a>
         <a class="nav3-key" href="/#work">Our Work</a>
@@ -22,44 +22,53 @@ const navHtml = `
 `;
 
 const footerHtml = `
-<footer class="footer-curtain">
-  <div class="footer-inner">
-    <div>
-      <p class="footer-logo"><span class="logo-mark"></span><span class="logo-word">FRAMECAPE<span class="logo-dot">.</span></span></p>
-      <p class="footer-desc">Hand-coded websites, apps and automation from Salem, Tamil Nadu.</p>
-    </div>
-    <nav class="footer-nav" aria-label="Services">
-      <p class="footer-col-title">Services</p>
-      <a href="/web-development-salem/">Web development in Salem</a>
-      <a href="/landing-pages/">Landing pages</a>
-      <a href="/website-redesign/">Website redesign</a>
-      <a href="/web-apps/">Web apps</a>
-      <a href="/app-development/">App development</a>
-      <a href="/whatsapp-automation/">WhatsApp automation</a>
-      <a href="/telegram-automation/">Telegram automation</a>
-      <a href="/seo-services/">SEO services</a>
-      <a href="/white-label-web-development/">White-label development</a>
-    </nav>
-    <nav class="footer-nav" aria-label="Company">
-      <p class="footer-col-title">Company</p>
-      <a href="/blog">Blog</a>
-      <a href="/careers.html">Careers</a>
-      <a href="/internships.html">Internships</a>
-      <a href="https://calendly.com/framecapewebdevelopment/30min" target="_blank" rel="noopener">Book a free call</a>
-    </nav>
-    <div class="footer-contact">
-      <p class="footer-col-title">Contact</p>
-      <a href="https://wa.me/919790555548" target="_blank" rel="noopener">WhatsApp: +91 97905 55548</a>
-      <a href="tel:+919790555548">+91 97905 55548</a>
-      <a href="mailto:careers@framecape.com">careers@framecape.com</a>
-      <a href="https://www.linkedin.com/company/framecape" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-  </div>
-  <div class="fc-bottom-bar">
-    <span>&copy; 2026 Framecape &middot; Salem, Tamil Nadu</span>
-    <span>Hand-coded in Salem</span>
-  </div>
-</footer>
+<footer class=\"footer-curtain\">
+        <div class=\"footer-talk\">
+            <h2>Let&rsquo;s talk<span class=\"logo-dot\">.</span></h2>
+            <p>Tell us about your project &mdash; or just say hello. We reply within 24 hours.</p>
+        </div>
+        <div class=\"footer-big\">
+            <a href=\"mailto:careers@framecape.com\">careers@framecape.com</a>
+            <a href=\"tel:+919790555548\">+91 97905 55548</a>
+        </div>
+        <div class=\"footer-inner\">
+            <div>
+                <p class=\"footer-logo\"><svg class=\"logo-mark\" viewBox=\"0 0 88 48\" aria-hidden=\"true\"><polygon points=\"0,0 32,24 0,48 12,48 44,24 12,0\" fill=\"#000000\"/><polygon points=\"22,0 54,24 22,48 34,48 66,24 34,0\" fill=\"#CBCBCB\"/><polygon points=\"44,0 76,24 44,48 56,48 88,24 56,0\" fill=\"#E71F1F\"/></svg><span class=\"logo-word\">FRAMECAPE<span class=\"logo-dot\">.</span></span></p>
+                <p class=\"footer-desc\">Hand-coded websites, apps and automation from Salem, Tamil Nadu.</p>
+            </div>
+            <nav class=\"footer-nav\" aria-label=\"Services\">
+                <p class=\"footer-col-title\">Services</p>
+                <a href=\"/web-development-salem/\">Web development in Salem</a>
+                <a href=\"/landing-pages/\">Landing pages</a>
+                <a href=\"/website-redesign/\">Website redesign</a>
+                <a href=\"/web-apps/\">Web apps</a>
+                <a href=\"/app-development/\">App development</a>
+                <a href=\"/whatsapp-automation/\">WhatsApp automation</a>
+                <a href=\"/telegram-automation/\">Telegram automation</a>
+                <a href=\"/seo-services/\">SEO services</a>
+                <a href=\"/white-label-web-development/\">White-label development</a>
+            </nav>
+            <nav class=\"footer-nav\" aria-label=\"Company\">
+                <p class=\"footer-col-title\">Company</p>
+                <a href=\"/blog\">Blog</a>
+                <a href=\"/careers.html\">Careers</a>
+                <a href=\"/internships.html\">Internships</a>
+                <a href=\"https://calendly.com/framecapewebdevelopment/30min\" target=\"_blank\" rel=\"noopener\">Book a free call</a>
+            </nav>
+            <div class=\"footer-contact\">
+                <p class=\"footer-col-title\">Contact</p>
+                <a href=\"https://wa.me/919790555548\" target=\"_blank\" rel=\"noopener\">WhatsApp: +91 97905 55548</a>
+                <a href=\"tel:+919790555548\">+91 97905 55548</a>
+                <a href=\"mailto:careers@framecape.com\">careers@framecape.com</a>
+                <a href=\"https://www.linkedin.com/company/framecape\" target=\"_blank\" rel=\"noopener\">LinkedIn</a>
+            </div>
+        </div>
+        <div class=\"fc-bottom-bar\">
+            <span>&copy; 2026 Framecape &middot; Salem, Tamil Nadu</span>
+            <span>Site last updated December 2026</span>
+            <span>Hand-coded in Salem</span>
+        </div>
+    </footer>
 `;
 
 const postStyles = `
@@ -70,7 +79,7 @@ const postStyles = `
     --steel: #475467;
     --fog: #98a2b3;
     --line: rgba(16, 24, 40, 0.12);
-    --red: #14532D;
+    --red: #E71F1F;
     --white: #FFFFFF;
   }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -134,7 +143,7 @@ const postStyles = `
     margin-bottom: 16px;
   }
   .article-title {
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-weight: 700;
     font-size: clamp(30px, 5vw, 46px);
     line-height: 1.1;
@@ -161,14 +170,14 @@ const postStyles = `
   .article-body { font-size: 17px; line-height: 1.75; color: var(--ink); }
   .article-body p { margin-bottom: 24px; }
   .article-body h2 {
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: clamp(22px, 3vw, 28px);
     font-weight: 700;
     margin: 52px 0 18px;
     line-height: 1.2;
   }
   .article-body h3 {
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: clamp(18px, 2.5vw, 22px);
     font-weight: 600;
     margin: 36px 0 14px;
@@ -211,7 +220,7 @@ const postStyles = `
     color: var(--red);
   }
   .inline-cta h4 {
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: 18px;
     font-weight: 600;
     line-height: 1.3;
@@ -265,7 +274,7 @@ const postStyles = `
     padding: 0 24px;
   }
   .more-strip h3 {
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-size: 22px;
     font-weight: 700;
     margin-bottom: 20px;
@@ -286,7 +295,7 @@ const postStyles = `
   }
   .more-card:hover { border-color: var(--ink); }
   .more-card-date { font-family: 'Inter', sans-serif; font-size: 10.5px; color: var(--fog); margin-bottom: 8px; }
-  .more-card h4 { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 600; line-height: 1.3; }
+  .more-card h4 { font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 600; line-height: 1.3; }
 
   @media (max-width: 640px) {
     .article-outer { padding: 100px 20px 60px; }
@@ -448,7 +457,7 @@ ${JSON.stringify(jsonLd, null, 2)}
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 ${postStyles}
 </head>
