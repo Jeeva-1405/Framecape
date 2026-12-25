@@ -285,13 +285,6 @@ a.contact-item:hover .contact-value { color: var(--red) }
 .bubble-out { background: var(--red-soft); justify-self: end; border-bottom-right-radius: 4px }
 .bubble-out.telegram { background: #D6EAF8 }
 
-/* Dated ranking fact, used on the SEO page hero — plain text, no fake Google UI */
-.rank-fact { background: var(--mist); border: 1px solid var(--hair); border-radius: 12px; padding: 36px; }
-.rank-fact .rank-num { font-size: clamp(56px, 6vw, 76px); font-weight: 800; letter-spacing: -.03em; color: var(--red); line-height: 1 }
-.rank-fact h3 { font-size: 24px; margin-top: 16px }
-.rank-fact p { color: var(--grey); font-size: 15.5px; margin-top: 8px }
-.rank-fact .rank-date { display: block; margin-top: 16px; font-size: 13px; color: var(--faint) }
-
 /* ---- Responsive ---- */
 @media (max-width: 1024px) {
   .hero-grid { grid-template-columns: 1fr; gap: 44px }
