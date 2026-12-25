@@ -7,7 +7,7 @@
 const navHtml = `
   <header class="nav3-bar">
     <div class="nav3-inner">
-      <a class="nav3-logo" href="/"><span class="logo-mark"></span>FRAMECAPE<span>.</span></a>
+      <a class="nav3-logo" href="/"><span class="logo-mark"></span><span class="logo-word">FRAMECAPE<span class="logo-dot">.</span></span></a>
       <nav class="nav3-keys">
         <a class="nav3-key" href="/#services">Services</a>
         <a class="nav3-key" href="/#work">Our Work</a>
@@ -25,7 +25,7 @@ const footerHtml = `
 <footer class="footer-curtain">
   <div class="footer-inner">
     <div>
-      <p class="footer-logo"><span class="logo-mark"></span>FRAMECAPE<span>.</span></p>
+      <p class="footer-logo"><span class="logo-mark"></span><span class="logo-word">FRAMECAPE<span class="logo-dot">.</span></span></p>
       <p class="footer-desc">Hand-coded websites, apps and automation from Salem, Tamil Nadu.</p>
     </div>
     <nav class="footer-nav" aria-label="Services">
