@@ -26,7 +26,7 @@ ul { list-style: none }
 
 /* Eyebrow label above every section heading */
 .eyebrow {
-  font-size: 12px; font-weight: 600; letter-spacing: .16em;
+  font-family: var(--body); font-size: 12px; font-weight: 600; letter-spacing: .16em;
   text-transform: uppercase; color: var(--green); margin-bottom: 14px;
 }
 
@@ -45,7 +45,8 @@ h2 { font-size: clamp(32px, 4vw, 40px); letter-spacing: -.02em }
 .nav3-inner { max-width: 1200px; margin: auto; padding: 14px 5vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px }
 .nav3-logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: .02em }
 .logo-mark { width: 14px; height: 14px; background: var(--green); flex-shrink: 0 }
-.nav3-logo span { color: var(--green) }
+.logo-word { color: inherit }
+.nav3-logo .logo-dot { color: var(--green) }
 .nav3-keys { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 15px; font-weight: 500; align-items: center }
 .nav3-key:hover { color: var(--green) }
 .nav3-key.cta { background: var(--green); color: #fff; padding: 10px 18px; border-radius: 6px; font-weight: 600; font-size: 14px }
@@ -126,7 +127,7 @@ h2 { font-size: clamp(32px, 4vw, 40px); letter-spacing: -.02em }
 .service-link:hover { text-decoration: underline }
 
 /* ---- Process ---- */
-.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 56px; counter-reset: step }
+.process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 56px; counter-reset: step; list-style: none; padding-left: 0 }
 .process-grid li { border-top: 2px solid var(--green); padding-top: 20px }
 .process-num { font-size: 13px; font-weight: 600; color: var(--green); letter-spacing: .1em }
 .process-grid h3 { font-size: 21px; margin: 10px 0 8px }
@@ -140,6 +141,7 @@ h2 { font-size: clamp(32px, 4vw, 40px); letter-spacing: -.02em }
 .work-cover { aspect-ratio: 16 / 10; display: flex; flex-direction: column; justify-content: flex-end; padding: 28px; background: var(--ink); color: #fff }
 .work-cover.green { background: var(--green) }
 .work-cover.mist { background: var(--mist); color: var(--ink) }
+.work-cover.soft { background: var(--green-soft); color: var(--ink) }
 .work-cover-label { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .75; margin-bottom: 10px }
 .work-cover-name { font-family: var(--display); font-size: 34px; font-weight: 600; line-height: 1.1 }
 .work-body { padding: 26px }
@@ -221,10 +223,11 @@ h2 { font-size: clamp(32px, 4vw, 40px); letter-spacing: -.02em }
 .contact-location { margin-top: 28px; color: var(--grey); font-size: 14.5px }
 
 /* ---- Footer ---- */
-.footer-curtain { background: var(--ink); color: #fff; padding: 64px 5vw 28px }
+.footer-curtain { background: var(--ink); color: #fff; padding: 48px 5vw 28px }
 .footer-inner { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px }
 .footer-logo { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: .02em }
-.footer-logo span { color: var(--green) }
+.footer-logo .logo-word { color: #fff }
+.footer-logo .logo-dot { color: var(--green) }
 .footer-desc { color: #B9B9B4; font-size: 14.5px; margin-top: 12px; max-width: 340px }
 .footer-col-title { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8E8E88; margin-bottom: 14px }
 .footer-nav, .footer-contact { display: flex; flex-direction: column; gap: 10px; font-size: 14.5px }
@@ -237,10 +240,10 @@ h2 { font-size: clamp(32px, 4vw, 40px); letter-spacing: -.02em }
 }
 
 /* ---- Lead generation: audit, enquiry form, final CTA, contact strip, WhatsApp, mobile bar ---- */
-.fc-reply { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--green); margin-top: 20px }
+.fc-reply { font-family: var(--body); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--green); margin-top: 20px }
 .fc-audit { background: var(--white); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair) }
 .fc-audit-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: start }
-.fc-audit ol { margin-top: 28px; counter-reset: step }
+.fc-audit ol { margin-top: 28px; counter-reset: step; list-style: none; padding-left: 0 }
 .fc-audit li { padding: 16px 0 16px 44px; border-top: 1px solid var(--hair); position: relative; color: var(--grey) }
 .fc-audit li strong { color: var(--ink); display: block; font-family: var(--display); font-size: 18px; font-weight: 600 }
 .fc-audit li::before { content: counter(step); counter-increment: step; position: absolute; left: 0; top: 18px; font-size: 12px; font-weight: 600; color: var(--green) }
@@ -256,7 +259,7 @@ h2 { font-size: clamp(32px, 4vw, 40px); letter-spacing: -.02em }
 .fc-form input:focus, .fc-form select:focus, .fc-form textarea:focus { outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green) }
 .fc-form .btn { width: 100%; margin-top: 24px }
 .fc-form-note { text-align: center; color: var(--grey); font-size: 14px; margin-top: 14px }
-.fc-final { background: var(--ink); color: #fff; padding: 80px 5vw }
+.fc-final { background: var(--ink); color: #fff; padding: 72px 5vw 48px }
 .fc-final .fc-final-inner { max-width: 1200px; margin: auto }
 .fc-final h2 { color: #fff; font-size: clamp(32px, 4vw, 40px); max-width: 720px }
 .fc-final p { color: #B8C2CC; max-width: 620px; margin: 16px 0 28px; font-size: 18px }
@@ -301,3 +304,52 @@ h2 { font-size: clamp(32px, 4vw, 40px); letter-spacing: -.02em }
   .fc-whatsapp { bottom: 76px; right: 12px; padding: 11px 14px }
   body { padding-bottom: 52px }
 }
+
+/* ---- Fix round (2026-12-25): hero visuals, mockups, result + phone cards ---- */
+.hero-visual { min-width: 0 }
+.hero-visual .shot img { width: 100%; display: block }
+
+/* Screenshot in a browser frame (real project screenshot, not a wireframe) */
+.shot { background: #fff; border: 1px solid var(--hair); border-radius: 12px; overflow: hidden; box-shadow: 0 24px 48px rgba(16, 24, 40, .10) }
+.shot img { width: 100%; display: block }
+
+/* CSS-built browser mockup with real copy (no grey skeleton bars) */
+.mock-mini-h { font-family: var(--display); font-weight: 600; font-size: 28px; line-height: 1.15; letter-spacing: -.01em }
+.mock-mini-h em { font-style: normal; color: var(--green) }
+.mock-mini-p { margin-top: 12px; color: var(--grey); font-size: 15px }
+.mock-mini-rows { margin-top: 22px; display: grid; gap: 12px }
+.mock-mini-row { border: 1px solid var(--hair); border-radius: 8px; padding: 14px 16px; background: var(--paper) }
+.mock-mini-row b { display: block; font-size: 15px }
+.mock-mini-row span { display: block; font-size: 13.5px; color: var(--grey); margin-top: 2px }
+.mock-mini-cta { display: inline-block; margin-top: 22px; background: var(--green); color: #fff; font-size: 13px; font-weight: 600; padding: 10px 16px; border-radius: 6px }
+
+/* Google-style search result card (real ranking fact, no invented numbers) */
+.result-card { background: #fff; border: 1px solid var(--hair); border-radius: 12px; padding: 26px 26px 28px; box-shadow: 0 24px 48px rgba(16, 24, 40, .10) }
+.result-badge { display: inline-block; background: var(--green); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 6px; margin-bottom: 18px }
+.result-search { font-size: 15px; color: var(--grey); border: 1px solid var(--hair); border-radius: 999px; padding: 10px 16px; margin-bottom: 20px }
+.result-url { font-size: 13px; color: var(--green); font-weight: 600 }
+.result-title { font-family: var(--display); font-size: 21px; font-weight: 600; line-height: 1.25; margin: 4px 0 6px }
+.result-snippet { font-size: 14px; color: var(--grey); line-height: 1.55 }
+
+/* Proof card (service-page work section) */
+.proof-card { display: flex; gap: 32px; align-items: center; background: var(--paper); border: 1px solid var(--hair); border-radius: 8px; padding: 32px; margin-top: 56px }
+.proof-rank { font-family: var(--display); font-size: 64px; font-weight: 600; color: var(--green); line-height: 1; white-space: nowrap }
+.proof-rank small { display: block; font-family: var(--body); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); margin-top: 8px }
+.proof-card h3 { font-size: 24px; margin-bottom: 8px }
+.proof-card p { color: var(--grey); font-size: 15.5px }
+@media (max-width: 760px) {
+  .proof-card { flex-direction: column; align-items: flex-start; gap: 16px }
+  .proof-rank { font-size: 52px }
+}
+
+/* Phone mockup (WhatsApp / Telegram example chats) */
+.phone { max-width: 360px; margin: 0 auto; background: #fff; border: 1px solid var(--hair); border-radius: 24px; overflow: hidden; box-shadow: 0 24px 48px rgba(16, 24, 40, .10) }
+.phone-head { background: var(--green); color: #fff; font-weight: 600; font-size: 15px; padding: 16px 20px }
+.phone-head.telegram { background: #229ED9 }
+.phone-chat { padding: 20px 16px; display: grid; gap: 10px; background: var(--paper) }
+.phone-chat .mock-mini-row { background: #fff }
+.bubble { max-width: 88%; padding: 12px 14px; border-radius: 12px; font-size: 14.5px; line-height: 1.5 }
+.bubble small { display: block; margin-top: 6px; font-size: 11.5px; opacity: .65 }
+.bubble-in { background: #fff; border: 1px solid var(--hair); justify-self: start; border-bottom-left-radius: 4px }
+.bubble-out { background: var(--green-soft); justify-self: end; border-bottom-right-radius: 4px }
+.bubble-out.telegram { background: #D6EAF8 }
