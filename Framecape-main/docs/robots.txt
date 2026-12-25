@@ -2,5 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://framecape.com/sitemap.xml
-
-
+Sitemap: https://framecape.com/sitemap-blog.xml
