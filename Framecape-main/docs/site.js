@@ -1,19 +1,18 @@
 /* Framecape shared lead-generation helpers.
-   Loaded on every docs/ page. Adds the header call button, WhatsApp
-   button, sticky mobile bar and the free-audit section when the page
+   Loaded on every docs/ page. Adds the header call button, sticky
+   mobile bar and the free-audit section when the page
    does not already have them.
    The audit copy is page-relevant: a page sets data-audit-variant
    (website | app | seo | automation | partner) and data-audit-after
    to place it. Each page carries its own single closing block in its
    own HTML — nothing is injected after it. The careers email address
    is never presented as the sales route in hero or CTA copy — Calendly
-   and WhatsApp lead; email stays in the footer and contact cards only.
+   leads; email stays in the footer and contact cards only.
    The audit reads as a mid-page service section ("What the free audit covers"),
    never as a closing ask — it carries no button, only a plain text link.
-   The mobile number is intentionally absent from the site. */
+   No contact number or WhatsApp option is shown anywhere on the site. */
 (function () {
   var CALENDLY = 'https://calendly.com/framecapewebdevelopment/30min';
-  var WHATSAPP = 'https://wa.me/919790555548';
   var path = window.location.pathname;
   var isJobsPage = /careers|internship/.test(path);
   var body = document.body;
@@ -100,34 +99,19 @@
     keys.appendChild(cta);
   }
 
-  /* 2. WhatsApp chat button */
-  if (!document.querySelector('.fc-whatsapp')) {
-    var wa = el('a', 'fc-whatsapp', 'Chat on WhatsApp');
-    wa.href = WHATSAPP;
-    wa.target = '_blank';
-    wa.rel = 'noopener';
-    wa.setAttribute('aria-label', 'Chat with Framecape on WhatsApp');
-    document.body.appendChild(wa);
-  }
-
-  /* 3. Sticky mobile CTA bar: WhatsApp / Book a call */
+  /* 2. Sticky mobile CTA bar: Book a call */
   if (!document.querySelector('.fc-mobile-bar')) {
     var bar = el('nav', 'fc-mobile-bar');
     bar.setAttribute('aria-label', 'Contact');
-    var wapp = el('a', '', 'WhatsApp');
-    wapp.href = WHATSAPP;
-    wapp.target = '_blank';
-    wapp.rel = 'noopener';
     var book = el('a', 'fc-book', 'Book a call');
     book.href = CALENDLY;
     book.target = '_blank';
     book.rel = 'noopener';
-    bar.appendChild(wapp);
     bar.appendChild(book);
     document.body.appendChild(bar);
   }
 
-  /* 4. Free audit, page-relevant (service and home pages only).
+  /* 3. Free audit, page-relevant (service and home pages only).
      A page can set data-audit-after on <body> to place it after another
      section instead of the hero. */
   if (!isJobsPage && !document.querySelector('.fc-audit')) {

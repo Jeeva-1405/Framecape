@@ -243,8 +243,6 @@ a.contact-item:hover .contact-value { color: var(--red) }
 .fc-form input:focus, .fc-form select:focus, .fc-form textarea:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red) }
 .fc-form .btn { width: 100%; margin-top: 24px }
 .fc-form-note { text-align: center; color: var(--grey); font-size: 14px; margin-top: 14px }
-.fc-whatsapp { position: fixed; right: 20px; bottom: 20px; z-index: 120; background: var(--red); color: #fff; padding: 13px 20px; border-radius: 6px; font-size: 13px; font-weight: 600; letter-spacing: .04em }
-.fc-whatsapp:hover { background: var(--red-dark); color: #fff }
 .fc-mobile-bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 120; background: var(--paper); border-top: 1px solid var(--hair) }
 .fc-mobile-bar a { flex: 1; text-align: center; padding: 14px 4px; font-size: 12px; font-weight: 600; letter-spacing: .04em; color: var(--ink) }
 .fc-mobile-bar a.fc-book { background: var(--red); color: #fff }
@@ -309,6 +307,5 @@ a.contact-item:hover .contact-value { color: var(--red) }
   .process-grid, .why-grid { grid-template-columns: 1fr }
   .footer-inner { grid-template-columns: 1fr }
   .fc-mobile-bar { display: flex }
-  .fc-whatsapp { bottom: 76px; right: 12px; padding: 11px 14px }
   body { padding-bottom: 52px }
 }
