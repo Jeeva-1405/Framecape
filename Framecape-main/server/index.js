@@ -11,6 +11,9 @@ const { renderBlogPost, slugify } = require("./blog-post-template");
 const startKeepAlive = require("./utils/keepAlive");
 
 const app = express();
+// Behind Render's proxy: trust X-Forwarded-For so req.ip is the real visitor
+// IP (the order rate limiter keys on it; without this, all visitors share one bucket).
+app.set("trust proxy", 1);
 const PORT = process.env.PORT || 4000;
 const API_KEY = process.env.FRAMECAPE_API_KEY || "REPLACE_WITH_YOUR_OWN_SECRET";
 
