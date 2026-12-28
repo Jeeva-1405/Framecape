@@ -36,6 +36,34 @@ const CERT_DIR   = path.join(DATA_DIR, 'uploads', 'certificates');
 const INTERNSHIP_FEE_PAISE = 50000; // ₹500, one-time program fee
 const INTERNSHIP_CURRENCY = "INR";
 
+// ── Razorpay order rate limit (in-memory, per IP, no new dependency) ───────
+// At most 10 order creations per IP per 10 minutes, to stop order spam.
+// Limits are overridable via env only so tests can use a short window;
+// the defaults above are the production values — never lower them in prod.
+// Stale entries are pruned on each check so the map cannot grow unboundedly.
+const ORDER_RATE_LIMIT = Math.max(1, parseInt(process.env.RAZORPAY_ORDER_RATE_LIMIT || "10", 10) || 10);
+const ORDER_RATE_WINDOW_MS = Math.max(1000, parseInt(process.env.RAZORPAY_ORDER_RATE_WINDOW_MS || String(10 * 60 * 1000), 10) || 10 * 60 * 1000);
+const orderAttemptsByIp = new Map(); // ip -> array of attempt timestamps (ms)
+
+// Returns true (and sends HTTP 429) when the IP is over the limit.
+function orderRateLimited(req, res) {
+  const ip = req.ip || "unknown";
+  const now = Date.now();
+  for (const [otherIp, times] of orderAttemptsByIp) {
+    const fresh = times.filter((t) => now - t < ORDER_RATE_WINDOW_MS);
+    if (fresh.length === 0) orderAttemptsByIp.delete(otherIp);
+    else orderAttemptsByIp.set(otherIp, fresh);
+  }
+  const attempts = orderAttemptsByIp.get(ip) || [];
+  if (attempts.length >= ORDER_RATE_LIMIT) {
+    res.status(429).json({ error: "Too many payment attempts. Please try again later." });
+    return true;
+  }
+  attempts.push(now);
+  orderAttemptsByIp.set(ip, attempts);
+  return false;
+}
+
 // ── Bootstrap data files ─────────────────────────────────────────────────────
 function seedIfMissing(targetPath, seedName) {
   if (!fs.existsSync(targetPath)) {
@@ -218,6 +246,7 @@ app.get("/api/razorpay/key", (req, res) => {
 // POST /api/razorpay/order — creates a Razorpay order for the fixed ₹500 fee.
 // The amount is always fixed server-side; no amount is accepted from the client.
 app.post("/api/razorpay/order", async (req, res) => {
+  if (orderRateLimited(req, res)) return;
   const keyId = process.env.RAZORPAY_KEY_ID;
   const keySecret = process.env.RAZORPAY_KEY_SECRET;
   if (!keyId || !keySecret) return razorpayNotConfigured(res);
@@ -240,31 +269,63 @@ app.post("/api/razorpay/order", async (req, res) => {
   }
 });
 
-// POST /api/razorpay/verify — verifies the HMAC-SHA256 payment signature.
+// POST /api/razorpay/verify — verifies the HMAC-SHA256 payment signature,
+// then confirms the payment with Razorpay (order, amount, currency, status).
 // On a verified payment, records it in payments.json (DATA_DIR).
-app.post("/api/razorpay/verify", (req, res) => {
+// Replays of an already-recorded payment return ok:true without a duplicate.
+app.post("/api/razorpay/verify", async (req, res) => {
   const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body || {};
+  const keyId = process.env.RAZORPAY_KEY_ID;
   const keySecret = process.env.RAZORPAY_KEY_SECRET;
-  if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !keySecret) {
+  if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !keyId || !keySecret) {
     return res.json({ ok: false });
   }
+  // Timing-safe comparison of the hex digests (timingSafeEqual throws on
+  // different lengths, so the length check comes first).
   const expected = crypto
     .createHmac("sha256", keySecret)
     .update(`${razorpay_order_id}|${razorpay_payment_id}`)
     .digest("hex");
-  if (expected !== razorpay_signature) {
+  const expectedBuf = Buffer.from(expected, "utf8");
+  const signatureBuf = Buffer.from(String(razorpay_signature), "utf8");
+  if (
+    expectedBuf.length !== signatureBuf.length ||
+    !crypto.timingSafeEqual(expectedBuf, signatureBuf)
+  ) {
     return res.json({ ok: false });
   }
+  // Confirm the payment with Razorpay: right order, ₹500, INR, captured.
+  // The signature alone proves Razorpay signed it; this proves the payment
+  // is for this order at this amount and the money actually landed.
+  try {
+    const rzp = new Razorpay({ key_id: keyId, key_secret: keySecret });
+    const payment = await rzp.payments.fetch(razorpay_payment_id);
+    if (
+      payment.order_id !== razorpay_order_id ||
+      payment.amount !== INTERNSHIP_FEE_PAISE ||
+      payment.currency !== INTERNSHIP_CURRENCY ||
+      payment.status !== "captured"
+    ) {
+      console.error("Razorpay payment verification failed: payment does not match the expected order, amount, currency or status.");
+      return res.json({ ok: false });
+    }
+  } catch (err) {
+    console.error("Razorpay payment fetch failed:", err && err.message);
+    return res.json({ ok: false });
+  }
+  // Idempotent record: a replay returns ok:true without a duplicate entry.
   try {
     const list = readPayments();
-    list.push({
-      paymentId: razorpay_payment_id,
-      orderId: razorpay_order_id,
-      amount: INTERNSHIP_FEE_PAISE,
-      currency: INTERNSHIP_CURRENCY,
-      date: new Date().toISOString(),
-    });
-    writePayments(list);
+    if (!list.some((p) => p.paymentId === razorpay_payment_id)) {
+      list.push({
+        paymentId: razorpay_payment_id,
+        orderId: razorpay_order_id,
+        amount: INTERNSHIP_FEE_PAISE,
+        currency: INTERNSHIP_CURRENCY,
+        date: new Date().toISOString(),
+      });
+      writePayments(list);
+    }
   } catch (err) {
     console.error("Could not record verified payment:", err && err.message);
   }
