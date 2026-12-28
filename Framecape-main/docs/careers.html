@@ -442,9 +442,10 @@
         </span>
         <div class="price-action">
           <span class="original-price">₹1499</span>
-          <a href="https://buy.stripe.com/test" class="reserve-cta"
-            style="display: inline-block; background: var(--ink); color: var(--white); text-decoration: none; padding: 16px 30px; font-size: 13.5px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: background .18s ease;">Pay
-            ₹500</a>
+          <button type="button" id="pay-fee-btn" class="reserve-cta"
+            style="display: inline-block; background: var(--ink); color: var(--white); text-decoration: none; padding: 16px 30px; font-size: 13.5px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: background .18s ease; border: none; cursor: pointer; font-family: inherit;">Pay
+            ₹500</button>
+          <p id="payment-message" role="status" style="margin: 12px 0 0; font-size: 14px; line-height: 1.5;"></p>
         </div>
       </div>
     </section>
@@ -495,6 +496,85 @@
             <span>Hand-coded in Salem</span>
         </div>
     </footer>
-<script src="site.js"></script></body>
+<script src="site.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+(function () {
+  var btn = document.getElementById("pay-fee-btn");
+  var msg = document.getElementById("payment-message");
+  if (!btn) return;
+
+  function showMessage(text, ok) {
+    msg.textContent = text;
+    msg.style.color = ok ? "#14532D" : "#E71F1F";
+  }
+
+  btn.addEventListener("click", async function () {
+    var originalText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Opening payment…";
+    try {
+      var keyRes = await fetch("/api/razorpay/key");
+      if (!keyRes.ok) throw new Error("not-configured");
+      var keyData = await keyRes.json();
+
+      var orderRes = await fetch("/api/razorpay/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      });
+      if (!orderRes.ok) throw new Error("not-configured");
+      var order = await orderRes.json();
+
+      var rzp = new Razorpay({
+        key: order.keyId || keyData.keyId,
+        amount: order.amount,
+        currency: order.currency,
+        name: "Framecape",
+        description: "Web Development Internship — Program Fee",
+        order_id: order.orderId,
+        theme: { color: "#E71F1F" },
+        handler: async function (response) {
+          try {
+            var verifyRes = await fetch("/api/razorpay/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+              }),
+            });
+            var result = await verifyRes.json();
+            if (result.ok) {
+              showMessage("Payment successful! We will email your enrollment details within 24 hours. Payment ID: " + result.paymentId, true);
+              btn.textContent = "Paid \u2713";
+              return;
+            }
+          } catch (e) { /* fall through to the error message below */ }
+          showMessage("Payment could not be verified. Please contact careers@framecape.com.", false);
+          btn.disabled = false;
+          btn.textContent = originalText;
+        },
+        modal: {
+          ondismiss: function () {
+            btn.disabled = false;
+            btn.textContent = originalText;
+          },
+        },
+      });
+      rzp.on("payment.failed", function () {
+        showMessage("Payment failed. Please try again or email careers@framecape.com.", false);
+      });
+      rzp.open();
+    } catch (e) {
+      showMessage("Payments are being set up \u2014 please try again soon or email careers@framecape.com.", false);
+      btn.disabled = false;
+      btn.textContent = originalText;
+    }
+  });
+})();
+</script>
+</body>
 
 </html>

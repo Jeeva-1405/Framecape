@@ -5,6 +5,7 @@ const cors = require("cors");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const Razorpay = require("razorpay");
 const { renderBlogList } = require("./blog-views");
 const { renderBlogPost, slugify } = require("./blog-post-template");
 const startKeepAlive = require("./utils/keepAlive");
@@ -26,7 +27,14 @@ const DATA_DIR = process.env.DATA_DIR
 const SEEDS_DIR  = path.join(__dirname, 'seeds');
 const DB_FILE    = path.join(DATA_DIR, 'interns.json');
 const BLOG_DB_FILE = path.join(DATA_DIR, 'blogs.json');
+const PAYMENTS_FILE = path.join(DATA_DIR, 'payments.json');
 const CERT_DIR   = path.join(DATA_DIR, 'uploads', 'certificates');
+
+// ── Razorpay (internship program fee) ────────────────────────────────────────
+// Keys come only from environment variables — never hard-code them.
+// Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in .env locally / on Render.
+const INTERNSHIP_FEE_PAISE = 50000; // ₹500, one-time program fee
+const INTERNSHIP_CURRENCY = "INR";
 
 // ── Bootstrap data files ─────────────────────────────────────────────────────
 function seedIfMissing(targetPath, seedName) {
@@ -68,6 +76,15 @@ function readBlogs() {
 }
 function writeBlogs(list) {
   fs.writeFileSync(BLOG_DB_FILE, JSON.stringify(list, null, 2));
+}
+// Verified Razorpay payments for the internship program fee.
+// Created lazily on first verified payment; never committed to git.
+function readPayments() {
+  if (!fs.existsSync(PAYMENTS_FILE)) return [];
+  return JSON.parse(fs.readFileSync(PAYMENTS_FILE, "utf-8"));
+}
+function writePayments(list) {
+  fs.writeFileSync(PAYMENTS_FILE, JSON.stringify(list, null, 2));
 }
 
 // only Jeeva, via Postman with the API key, can create/delete entries
@@ -183,6 +200,75 @@ app.get("/blog/:slug", (req, res) => {
 app.get("/api/blog", (req, res) => {
   const list = readBlogs().sort((a, b) => new Date(b.date) - new Date(a.date));
   res.json(list);
+});
+
+// ---------- Razorpay checkout (internship program fee, fixed ₹500) ----------
+
+function razorpayNotConfigured(res) {
+  return res.status(500).json({ error: "Razorpay is not configured yet." });
+}
+
+// GET /api/razorpay/key — publishable key id for checkout.js (safe to expose)
+app.get("/api/razorpay/key", (req, res) => {
+  const keyId = process.env.RAZORPAY_KEY_ID;
+  if (!keyId) return razorpayNotConfigured(res);
+  res.json({ keyId });
+});
+
+// POST /api/razorpay/order — creates a Razorpay order for the fixed ₹500 fee.
+// The amount is always fixed server-side; no amount is accepted from the client.
+app.post("/api/razorpay/order", async (req, res) => {
+  const keyId = process.env.RAZORPAY_KEY_ID;
+  const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  if (!keyId || !keySecret) return razorpayNotConfigured(res);
+  try {
+    const rzp = new Razorpay({ key_id: keyId, key_secret: keySecret });
+    const order = await rzp.orders.create({
+      amount: INTERNSHIP_FEE_PAISE,
+      currency: INTERNSHIP_CURRENCY,
+      receipt: `framecape-internship-${Date.now()}`,
+    });
+    res.json({
+      orderId: order.id,
+      amount: INTERNSHIP_FEE_PAISE,
+      currency: INTERNSHIP_CURRENCY,
+      keyId,
+    });
+  } catch (err) {
+    console.error("Razorpay order creation failed:", err && err.message);
+    res.status(500).json({ error: "Could not create a Razorpay order. Please try again." });
+  }
+});
+
+// POST /api/razorpay/verify — verifies the HMAC-SHA256 payment signature.
+// On a verified payment, records it in payments.json (DATA_DIR).
+app.post("/api/razorpay/verify", (req, res) => {
+  const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = req.body || {};
+  const keySecret = process.env.RAZORPAY_KEY_SECRET;
+  if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !keySecret) {
+    return res.json({ ok: false });
+  }
+  const expected = crypto
+    .createHmac("sha256", keySecret)
+    .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+    .digest("hex");
+  if (expected !== razorpay_signature) {
+    return res.json({ ok: false });
+  }
+  try {
+    const list = readPayments();
+    list.push({
+      paymentId: razorpay_payment_id,
+      orderId: razorpay_order_id,
+      amount: INTERNSHIP_FEE_PAISE,
+      currency: INTERNSHIP_CURRENCY,
+      date: new Date().toISOString(),
+    });
+    writePayments(list);
+  } catch (err) {
+    console.error("Could not record verified payment:", err && err.message);
+  }
+  res.json({ ok: true, paymentId: razorpay_payment_id });
 });
 
 // GET /api/blog/export — dump current blogs.json (protected)
