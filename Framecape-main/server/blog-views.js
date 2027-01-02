@@ -48,7 +48,7 @@ const footerHtml = `
             </div>
         </div>
         <div class=\"fc-bottom-bar\">
-            <span>&copy; 2026 Framecape &middot; Salem, Tamil Nadu</span>
+            <span>&copy; 2027 Framecape &middot; Salem, Tamil Nadu</span>
             <span>Site last updated December 2026</span>
             <span>Hand-coded in Salem</span>
         </div>
